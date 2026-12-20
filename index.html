@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Maja Karanfil Bungali v2.8.0</title>
+<title>Maja Karanfil Bungali v2.9.0</title>
 
 <!-- ── PWA: manifest, ikonice, theme boja ─────────────────────────── -->
 <link rel="manifest" href="manifest.json">
@@ -1299,7 +1299,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
   text-shadow:0 1px 4px rgba(0,0,0,.6);
 }
 </style>
-  <!-- v2.8.0: defer = preuzima se paralelno, ne blokira prikaz; izvršava se prije glavnog modula (isti redoslijed) -->
+  <!-- v2.8.3: defer = preuzima se paralelno, ne blokira prikaz; izvršava se prije glavnog modula (isti redoslijed) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script>
     // Service Worker registracija za offline podrsku
@@ -1344,7 +1344,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 
   <!-- desktop-vision-v2.4.2.css uklonjen — fajl ne postoji (bio 404) -->
 <style id="kmk-v280-style">
-/* v2.8.0 — brzi izbor boje */
+/* v2.8.3 — brzi izbor boje */
 .kmk-theme-btn{width:34px;height:34px;border-radius:50%;border:3px solid #fff;cursor:pointer;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.18);background:conic-gradient(var(--kmk-a,#2d6a4f) 0 50%,var(--kmk-a4,#52b788) 0 75%,var(--kmk-a3,#1b4332) 0)}
 #kmk-theme-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,28,24,.55);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .kmk-th-wrap{position:relative;width:340px;height:340px}
@@ -1360,7 +1360,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 .kmk-th-btn{min-height:42px;padding:0 16px;border-radius:21px;border:none;background:#fff;color:#17241d;font:inherit;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .kmk-th-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
 .kmk-th-btn input[type=color]{width:26px;height:26px;border:none;padding:0;background:none;cursor:pointer}
-/* v2.8.0 — Podešavanja → Izgled i boje */
+/* v2.8.3 — Podešavanja → Izgled i boje */
 .kmk-ap-note{color:#56665d;font-size:.9em;margin:0 0 12px}
 .kmk-ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .kmk-ap-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px;border-radius:14px;border:1.5px solid #e4e9e5;background:#fff;cursor:pointer;font:inherit}
@@ -1373,7 +1373,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 .kmk-ap-color{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
 .kmk-ap-color input{width:48px;height:40px;border:1px solid #cfdad3;border-radius:10px;padding:2px;background:#fff;cursor:pointer}
 .kmk-ap-radio{display:flex;gap:8px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.92em}
-/* v2.8.0 — novi kružni meni pri naplati */
+/* v2.8.3 — novi kružni meni pri naplati */
 .kmk-pay-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,28,24,.6);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .kmk-pay-wrap{position:relative;width:400px;height:400px;max-width:96vw;max-height:96vw}
 .kmk-pay-wrap::before{content:'';position:absolute;inset:22px;border-radius:50%;border:54px solid rgba(255,255,255,.14)}
@@ -1392,6 +1392,177 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 .kmk-pay-seg button.on{background:#fff;color:#17241d;font-weight:800}
 .kmk-pay-cancel{min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid #f5b5ae;background:transparent;color:#ffd9d4;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 @media(max-width:480px){.kmk-pay-wrap{width:330px;height:330px}.kmk-pay-av{width:54px;height:54px;font-size:17px}.kmk-pay-center{width:138px;height:138px}.kmk-pay-amt{font-size:26px}}
+</style>
+
+<style id="kmk-v281-cal">
+/* v2.8.3 — NOVI IZGLED DESKTOP KALENDARA (samo izgled; struktura, klikovi i prevlačenje su isti) */
+@media (min-width: 769px) {
+  .cal-wrap { border: 1px solid #e4e9e5; border-radius: 18px; box-shadow: 0 1px 3px rgba(23,36,29,.05), 0 10px 28px rgba(23,36,29,.06); }
+  #cal-grid.cal-grid, #cal-grid { min-width: 0; border-radius: 0 0 18px 18px; }
+  #cal-grid .cal-row { grid-template-columns: 86px repeat(31, minmax(0, 1fr)); border-bottom: 1px solid #edf1ee; background: #fff; }
+  #cal-grid .cal-row-hdr { background: #fafbf8; border-bottom: 1px solid #e4e9e5; }
+  #cal-grid .cc { height: 48px; }
+  #cal-grid .cc.hdr { background: transparent; height: 58px; gap: 3px; }
+  #cal-grid .cc.hdr .cal-day-name { font-size: .78em; text-transform: uppercase; letter-spacing: .04em; color: #7a8a80; font-weight: 700; }
+  #cal-grid .cc.hdr .cal-day-num { font-size: 1.12em; font-weight: 800; color: #17241d; }
+  #cal-grid .cc.hdr.weekend-col { background: #f4f6f2; }
+  #cal-grid .cc.hdr.today-col { background: transparent; }
+  #cal-grid .cc.hdr.today-col .cal-day-name { color: var(--kmk-a, #2d6a4f); }
+  #cal-grid .cc.hdr.today-col .cal-day-num { background: var(--kmk-a, #2d6a4f); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 1em; }
+  #cal-grid .cc.cc-corner, #cal-grid .cal-row-hdr .cal-col-bung { background: #fafbf8; }
+  #cal-grid .cc.bh { background: #fff; align-items: flex-start; padding: 0 12px; border-right: 1px solid #edf1ee; }
+  #cal-grid .cc.bh .bh-name { font-size: 1.08em; color: #17241d; }
+  #cal-grid .cc.bh .bh-cap { color: #6b7b72; }
+  /* ćelije bez pune pozadine — trake se "prelivaju" do sredine dana odlaska */
+  #cal-grid .cc.cal-free, #cal-grid .cc.c1, #cal-grid .cc.c2, #cal-grid .cc.booking,
+  #cal-grid .cc.closed-manual, #cal-grid .cc.closed-ical { background: transparent !important; }
+  #cal-grid .cc.cal-free.cal-we { background: #f6f8f5 !important; }
+  #cal-grid .cc.cal-free.cal-past { background: #f7f8f6 !important; }
+  #cal-grid .cc.cal-free.cal-today { background: #eef6f1 !important; box-shadow: inset 2px 0 0 var(--kmk-a, #2d6a4f); }
+  #cal-grid .cc.cal-free:hover { background: #e2f0e8 !important; }
+  /* trake: od sredine dana dolaska do sredine dana odlaska */
+  #cal-grid .res-bar { left: calc(50% / var(--sp, 1)); right: calc(-50% / var(--sp, 1)); top: 9px; bottom: 9px; border-radius: 15px; padding: 0 10px; box-shadow: none; z-index: 3; }
+  #cal-grid .cal-cont .res-bar { left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  #cal-grid .cal-open-end .res-bar { right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  #cal-grid .res-bar-border { display: none; }
+  #cal-grid .res-bar-name { font-size: .8em; font-weight: 700; }
+  #cal-grid .res-bar-nights { font-size: .7em; opacity: .85; }
+  #cal-grid .res-bar:hover { transform: none; filter: brightness(.96); box-shadow: 0 6px 18px rgba(20,40,25,.22); }
+  /* boje po STATUSU — iste u svakoj paleti (ne prate temu, da značenje ostane isto) */
+  #cal-grid .cc.c1 .res-bar, #cal-grid .cc.c2 .res-bar { background: #fbe3cf; color: #6e2e08; box-shadow: inset 0 0 0 1.5px #e08a45; }
+  #cal-grid .cc.cal-virman .res-bar { background: #fdf1c7; color: #4a3700; box-shadow: none; outline: 1.5px dashed #b98a0c; outline-offset: -1.5px; }
+  #cal-grid .cc.c1.paid .res-bar, #cal-grid .cc.c2.paid .res-bar { background: #2d6a4f; color: #fff; box-shadow: none; outline: none; }
+  #cal-grid .cc.booking .res-bar { background: #1e3a8a; color: #fff; box-shadow: none; }
+  #cal-grid .cc.closed-manual .res-bar, #cal-grid .cc.closed-ical .res-bar { background: repeating-linear-gradient(135deg, #e1e6e3 0 6px, #f2f4f3 6px 12px); color: #3f4a45; box-shadow: inset 0 0 0 1px #c5cdc8; }
+  #cal-grid .cc.ical-mismatch .res-bar { background: repeating-linear-gradient(45deg, #fff3e0, #fff3e0 8px, #ffe0b2 8px, #ffe0b2 16px); color: #5a2a00; box-shadow: inset 0 0 0 1.5px #e67e22; }
+  #cal-grid .cc.cal-conflict .res-bar { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #c0392b !important; }
+  #cal-grid .cc.cal-past .res-bar { opacity: .72; }
+  #cal-grid .dup-badge { z-index: 6; }
+  #cal-grid .cal-res-chk { z-index: 6; }
+  /* KPI iznad kalendara */
+  .kmk-kpi { background: #fff; border: 1px solid #e4e9e5; border-radius: 14px; text-align: left; padding: 10px 16px; }
+  .kmk-kpi-label { justify-content: flex-start; color: #56665d; }
+  .kmk-kpi-val { color: #17241d; }
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style id="kmk-v282-style">
+/* v2.8.3 — fontovi iz novog dizajna (rezervni font ako internet ne učita Google Fonts) */
+body { font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+button, input, select, textarea { font-family: inherit; }
+.tab { border-radius: 999px !important; }
+/* ── Kalendar: zaglavlje kao u prijedlogu ── */
+.kmk-cal-label { font-size: .72em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b7b72; }
+.kmk-cal-month { font-family: 'Fraunces', Georgia, serif; font-size: 2.15em; font-weight: 600; letter-spacing: -.01em; color: #17241d; }
+.kmk-nav-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #e4e9e5; background: #fff; color: #17241d; }
+.kmk-nav-btn:hover { background: #f1f4f1; }
+.kmk-nav-today { height: 38px; padding: 0 16px; border-radius: 19px; border: 1px solid #e4e9e5; background: #fff; color: #17241d; }
+.kmk-cal-kpis .kmk-kpi { background: transparent; border: none; text-align: right; padding: 4px 10px; min-width: 0; }
+.kmk-cal-kpis .kmk-kpi-label { justify-content: flex-end; text-transform: none; letter-spacing: 0; font-size: .78em; color: #56665d; }
+.kmk-cal-kpis .kmk-kpi-val { font-size: 1.6em; font-weight: 800; color: #17241d; letter-spacing: -.01em; }
+.kmk-btn-nova { border-radius: 24px !important; background: var(--kmk-a, #2d6a4f) !important; color: #fff !important; font-weight: 800 !important; }
+.kmk-cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.kmk-leg-i { font-weight: 600; color: #56665d; }
+.kmk-leg-bar { display: inline-block; width: 22px; height: 12px; border-radius: 6px; margin-right: 6px; vertical-align: middle; box-sizing: border-box; }
+.kmk-cal-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.kmk-cal-filters button { min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #e4e9e5; background: #fff; color: #17241d; font-size: .82em; font-weight: 700; cursor: pointer; }
+.kmk-cal-filters button.on { background: var(--kmk-a, #2d6a4f); border-color: var(--kmk-a, #2d6a4f); color: #fff; }
+/* filteri — samo prikaz (ništa se ne mijenja u podacima) */
+.cal-wrap.f-unpaid #cal-grid .cc.paid .res-bar, .cal-wrap.f-unpaid #cal-grid .cc.booking .res-bar,
+.cal-wrap.f-unpaid #cal-grid .cc.closed-manual .res-bar, .cal-wrap.f-unpaid #cal-grid .cc.closed-ical .res-bar { opacity: .16; }
+.cal-wrap.f-booking #cal-grid .cc.c1 .res-bar, .cal-wrap.f-booking #cal-grid .cc.c2 .res-bar,
+.cal-wrap.f-booking #cal-grid .cc.closed-manual .res-bar { opacity: .16; }
+.cal-wrap.f-free #cal-grid .res-bar { opacity: .14; }
+.cal-wrap.f-free #cal-grid .cc.cal-free:not(.cal-past) { background: #e3f3ea !important; box-shadow: inset 0 0 0 1px #b9dcc7; }
+/* ── Dnevni pregled: novi vrh ── */
+#daily-date { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+.kd-hero { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+.kd-kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.kd-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid #e4e9e5; background: #fff; cursor: pointer; font: inherit; color: #17241d; min-height: 44px; }
+.kd-kpi:hover { border-color: #c9d6ce; }
+.kd-kpi-l { font-size: .78em; font-weight: 700; color: #56665d; }
+.kd-kpi-v { font-size: 1.55em; font-weight: 800; letter-spacing: -.01em; }
+.kd-kpi-s { font-size: .74em; color: #56665d; }
+.kd-kpi.ok .kd-kpi-v { color: #1f5c43; } .kd-kpi.warn .kd-kpi-v { color: #9a4a1c; } .kd-kpi.bad .kd-kpi-v { color: #b42318; }
+.kd-money { background: #17241d; color: #fff; border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 20px; align-items: center; }
+.kd-money-main { display: flex; flex-direction: column; gap: 4px; }
+.kd-money-l { font-size: .82em; font-weight: 700; color: #bfd3c7; }
+.kd-money-v { font-family: 'Fraunces', Georgia, serif; font-size: 2.1em; font-weight: 600; line-height: 1.1; }
+.kd-money-v small { font-family: 'Manrope', sans-serif; font-size: .45em; color: #bfd3c7; font-weight: 600; }
+.kd-money-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #2a3a31; margin-top: 6px; }
+.kd-money-bar span { display: block; height: 100%; }
+.kd-money-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.kd-money-cols div { display: flex; flex-direction: column; gap: 1px; }
+.kd-money-cols span { font-size: .76em; font-weight: 700; color: #bfd3c7; }
+.kd-money-cols strong { font-size: 1.25em; font-weight: 800; }
+.kd-money-cols small { font-size: .72em; color: #9fb6a8; }
+.kd-mine { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #e4e9e5; border-radius: 16px; padding: 12px 16px; }
+.kd-mine-av { width: 42px; height: 42px; border-radius: 50%; background: #e5f1ea; color: #1f5c43; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kd-mine strong { display: block; font-size: 1em; } .kd-mine small { display: block; color: #56665d; font-size: .8em; margin-top: 2px; }
+.kd-map-wrap { background: #fff; border: 1px solid #e4e9e5; border-radius: 16px; padding: 14px 16px; }
+.kd-map-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.kd-map-h h3 { margin: 0; font-size: 1em; font-weight: 800; color: #17241d; }
+.kd-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: .74em; font-weight: 600; color: #56665d; }
+.kd-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 3px; vertical-align: middle; box-sizing: border-box; }
+.kd-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 8px; }
+.kd-tile { min-height: 72px; border-radius: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 4px; font: inherit; cursor: pointer; overflow: hidden; }
+.kd-tile-b { font-size: 1.02em; font-weight: 800; } .kd-tile-s { font-size: .7em; font-weight: 700; }
+.kd-tile-w { font-size: .66em; font-weight: 500; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .9; }
+.kd-free, .kd-tile.kd-free { background: #fff; color: #17241d; border: 1.5px dashed #9cb9a8; }
+.kd-arr, .kd-tile.kd-arr { background: #e5f1ea; color: #17241d; border: 1.5px solid #2d6a4f; }
+.kd-busy, .kd-tile.kd-busy { background: #2d6a4f; color: #fff; border: 1.5px solid #2d6a4f; }
+.kd-dep, .kd-tile.kd-dep { background: #fdf1c7; color: #4a3700; border: 1.5px solid #c99a13; }
+.kd-turn, .kd-tile.kd-turn { background: #fbe3cf; color: #6e2e08; border: 1.5px solid #e08a45; }
+.kd-closed, .kd-tile.kd-closed { background: #eef0ef; color: #3f4a45; border: 1px solid #c5cdc8; }
+@media (max-width: 768px) { .kd-money { grid-template-columns: 1fr; } .kmk-cal-month { font-size: 1.6em; } .kmk-cal-filters { margin-left: 0; } }
+</style>
+
+<style id="kmk-v283-style">
+/* v2.8.3 — kružni meni naplate: centar uvijek unutar kruga (novi ID-ovi, stari stilovi ga više ne diraju) */
+#kmk-pay-wrap { position: relative; }
+#kmk-pay-wrap::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; border: 2px dashed rgba(255,255,255,.35); }
+#kmk-pay-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44%; aspect-ratio: 1; border-radius: 50%; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 14px; box-sizing: border-box; overflow: hidden; text-align: center;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.18), 0 16px 36px rgba(0,0,0,.35); }
+#kmk-pay-center .kmk-pay-chip { font-size: 11px; font-weight: 800; color: #fff; background: var(--kmk-a, #2d6a4f); border-radius: 999px; padding: 2px 9px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kmk-pay-center .kmk-pay-name { font-size: 12px; font-weight: 700; color: #56665d; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#kmk-pay-center .kmk-pay-amt { font-family: 'Fraunces', Georgia, serif; font-weight: 600; color: #17241d; line-height: 1.05; white-space: nowrap; }
+#kmk-pay-center .kmk-pay-q { font-size: 11px; font-weight: 800; color: var(--kmk-a, #2d6a4f); text-transform: uppercase; letter-spacing: .04em; }
+.kmk-pay-title { color: #fff; font-size: 15px; font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+/* v2.8.3 — Detalji rezervacije */
+.kdet { display: flex; flex-direction: column; gap: 14px; }
+.kdet-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.6em; font-weight: 600; color: #17241d; margin: 0 0 8px; }
+.kdet-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.kdet-pill { font-size: .76em; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eef2ef; color: #33443a; }
+.kdet-pill.ok { background: #e5f1ea; color: #1f5c43; } .kdet-pill.warn { background: #fbe3cf; color: #6e2e08; }
+.kdet-pill.virman { background: #fdf1c7; color: #4a3700; } .kdet-pill.booking { background: #e2e8f8; color: #1e3a8a; } .kdet-pill.bad { background: #fde2e0; color: #a1251b; }
+.kdet-meta { font-size: .76em; color: #6b7b72; margin-top: 8px; }
+.kdet-dates { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; background: #f4f6f3; border-radius: 14px; padding: 12px 16px; }
+.kdet-dates span { display: block; font-size: .72em; font-weight: 700; color: #6b7b72; text-transform: uppercase; letter-spacing: .04em; }
+.kdet-dates strong { font-size: 1.08em; color: #17241d; } .kdet-dates .r { text-align: right; }
+.kdet-n { font-size: .8em; font-weight: 800; color: #fff; background: var(--kmk-a, #2d6a4f); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.kdet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.kdet-grid h4 { margin: 4px 0 8px; font-size: .8em; font-weight: 800; color: #56665d; text-transform: uppercase; letter-spacing: .05em; }
+.kdet-bung { border: 1px solid #e4e9e5; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.kdet-bung-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kdet-chip { background: var(--kmk-a2, #40916c); color: #fff; font-weight: 800; font-size: .85em; padding: 3px 9px; border-radius: 8px; }
+.kdet-bung-g { font-weight: 700; color: #17241d; font-size: .92em; }
+.kdet-muted { color: #6b7b72; font-size: .82em; }
+.kdet-lines { margin-top: 6px; font-size: .78em; color: #56665d; line-height: 1.55; }
+.kdet-note { margin-top: 6px; font-size: .85em; color: #5e4a14; background: #fffbea; border: 1px solid #f2e3a6; border-radius: 8px; padding: 6px 10px; }
+.kdet-note.big { font-size: .92em; line-height: 1.5; }
+.kdet-rows > div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f3ef; font-size: .9em; }
+.kdet-rows span { color: #6b7b72; } .kdet-rows strong { color: #17241d; text-align: right; } .kdet-rows a { color: var(--kmk-a, #2d6a4f); }
+.kdet-box { border: 1px solid #e4e9e5; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.kdet-box.paid { background: #f2f9f5; border-color: #c9e3d4; } .kdet-box.unpaid { background: #fff6ee; border-color: #f3d2b4; } .kdet-box.virman { background: #fffbea; border-color: #f2e3a6; }
+.kdet-total { display: flex; justify-content: space-between; align-items: baseline; }
+.kdet-total strong { font-family: 'Fraunces', Georgia, serif; font-size: 1.7em; font-weight: 600; color: #17241d; }
+.kdet-due { font-size: .95em; color: #6e2e08; } .kdet-due strong { font-size: 1.1em; }
+.kdet-actions-sm { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.kdet-btn { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #cfdad3; background: #fff; color: #17241d; font: inherit; font-size: .88em; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.kdet-btn.primary { background: var(--kmk-a, #2d6a4f); border-color: var(--kmk-a, #2d6a4f); color: #fff; }
+.kdet-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #e4e9e5; padding-top: 12px; }
 </style>
 
 </head>
@@ -1464,7 +1635,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
         </div>
         <button type="submit" class="login-btn">Prijavi se →</button>
       </form>
-      <div class="login-foot"><span id="login-ver-txt">v2.8.0</span></div>
+      <div class="login-foot"><span id="login-ver-txt">v2.9.0</span></div>
     </div>
   </div>
 </div>
@@ -1482,7 +1653,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
     </button>
     <div>
       <div class="mob-hdr-title">🏡 Maja Karanfil Bungali</div>
-      <div class="mob-hdr-sub" id="mob-hdr-sub">v2.8.0 mobile</div>
+      <div class="mob-hdr-sub" id="mob-hdr-sub">v2.9.0 mobile</div>
     </div>
   </div>
   <div class="mob-hdr-right">
@@ -1715,7 +1886,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
   <div class="hdr">
     <div class="hdr-l">
       <h1>🏡 Maja Karanfil Bungali</h1>
-      <p id="app-version-hdr">Sistem za upravljanje rezervacijama — v2.8.0</p>
+      <p id="app-version-hdr">Sistem za upravljanje rezervacijama — v2.9.0</p>
     </div>
     <div class="hdr-r">
       <div class="user-row">
@@ -1893,14 +2064,20 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
       <button class="kmk-btn-nova no-print" onclick="goTabDirect('add')">＋ Nova rezervacija</button>
     </div>
     <div class="kmk-cal-legend">
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#3c897a"></span>Plaćeno</div>
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#5f8d54"></span>Potvrđeno</div>
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#c79a3e"></span>Rezervisano</div>
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#4070c4"></span>Booking.com</div>
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#8a948a"></span>Zatvoreno</div>
-      <div class="kmk-leg-i"><span class="kmk-leg-dot" style="background:#fff;border:1.5px solid #b7e4c7"></span>Slobodno</div>
-      <div class="kmk-leg-hint no-print">✋ Prevuci slobodne dane za novu rezervaciju</div>
-    </div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:#2d6a4f"></span>Plaćeno</div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:#fbe3cf;box-shadow:inset 0 0 0 1.5px #e08a45"></span>Nije plaćeno</div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:#fdf1c7;outline:1.5px dashed #b98a0c;outline-offset:-1.5px"></span>Čeka virman</div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:#1e3a8a"></span>Booking.com</div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:repeating-linear-gradient(135deg,#e1e6e3 0 4px,#f2f4f3 4px 8px);box-shadow:inset 0 0 0 1px #c5cdc8"></span>Zatvoreno</div>
+        <div class="kmk-leg-i"><span class="kmk-leg-bar" style="background:#fff;box-shadow:0 0 0 2px #c0392b"></span>Konflikt</div>
+        <div class="kmk-leg-hint no-print">✋ Prevuci slobodne dane za novu rezervaciju</div>
+        <div class="kmk-cal-filters no-print" role="group" aria-label="Filter kalendara">
+          <button type="button" class="on" data-f="all" onclick="kmkCalFilter('all',this)">Sve</button>
+          <button type="button" data-f="unpaid" onclick="kmkCalFilter('unpaid',this)">Nenaplaćeno</button>
+          <button type="button" data-f="booking" onclick="kmkCalFilter('booking',this)">Booking</button>
+          <button type="button" data-f="free" onclick="kmkCalFilter('free',this)">Slobodni termini</button>
+        </div>
+      </div>
     <div class="cal-wrap" id="cal-wrap-outer"><div id="cal-grid" class="cal-grid"></div></div>
   </div>
 
@@ -2705,7 +2882,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 
       <!-- Trenutna verzija -->
       <div style="background:#e8f4fd;padding:14px;border-radius:8px;margin-bottom:24px;border-left:4px solid #667eea">
-        <strong style="color:#1565c0;font-size:1.1em">🎯 Trenutna verzija: v2.8.0</strong>
+        <strong style="color:#1565c0;font-size:1.1em">🎯 Trenutna verzija: v2.9.0</strong>
         <div style="font-size:.85em;color:#555;margin-top:4px">Firebase Firestore · GitHub Pages · Single-file aplikacija</div>
       </div>
 
@@ -2968,7 +3145,21 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 
       <div class="changelog">
         <div class="ch-version">
-          <div class="ch-ver-header">v2.8.0 <span class="ch-date">— 05.06.2026</span></div>
+          <div class="ch-ver-header">v2.9.0 <span class="ch-date">— 20.12.2026</span></div>
+          <ul>
+            <li><strong>Android aplikacija:</strong> podrška za KMK Bungali APK — preuzimanje backup/Excel fajlova u „Preuzimanja“, štampa i „Sačuvaj kao PDF“, dugme Nazad zatvara otvorene prozore.</li>
+            <li><strong>Widgeti na početnom ekranu (Android):</strong> mjesečni kalendar sa zauzetošću, zauzetost po bungalovima i „Danas“ (ko dolazi / ko odlazi) — osvježavaju se iz aplikacije i u pozadini.</li>
+            <li><strong>Dnevni pregled (desktop i mobilni) i štampa:</strong> zatvaranja bungalova (ručna i Booking „zatvoreno“ link) više se ne prikazuju kao gosti koji dolaze/odlaze niti kao nenaplaćeni; na mapi su „Zatvoren“, a i dalje se računaju kao zauzet bungalov.</li>
+            <li><strong>Notifikacije:</strong> iCal upozorenja, izmjene radnika i konflikti sada prikazuju svoj tekst (ranije se vidjela samo opšta oznaka bez poruke).</li>
+            <li><strong>Zaštita masovnog brisanja:</strong> brisanje svih/ručnih rezervacija i vraćanje backup-a traže upisanu potvrdu i prije toga automatski prave sigurnosnu kopiju (fajl + kopija u bazi).</li>
+            <li><strong>Vraćanje backup-a:</strong> lista učitava 30 najnovijih kopija (ranije sve odjednom — sporo).</li>
+            <li><strong>Offline:</strong> service worker čuva i biblioteke (Firebase, Chart, Excel, fontove), pa se aplikacija pokreće i bez interneta.</li>
+            <li><strong>Čišćenje koda:</strong> uklonjene stare, nekorišćene verzije mobilnog kalendara i pomoćne funkcije (~17 KB manje).</li>
+            <li><strong>Iz v2.8.1–2.8.3:</strong> novi dizajn kalendara i fontovi, legenda i filteri, dnevni pregled za admina i radnika, novi kružni meni naplate, novi prozor Detalji rezervacije.</li>
+          </ul>
+        </div>
+        <div class="ch-version">
+          <div class="ch-ver-header">v2.8.3 <span class="ch-date">— 05.06.2026</span></div>
           <ul>
             <li><strong>Virman u dnevnom pregledu:</strong> rezervacije koje čekaju virman više se ne računaju kao crveno nenaplaćene/zaostale; prikazuju se odvojeno u zlatnoj Virman sekciji.</li>
             <li><strong>Mobilni dnevni pregled:</strong> Virman je odvojen od običnog duga i prikazuje se kao status „Čeka virman“, bez crvenog upozorenja.</li>
@@ -3386,10 +3577,6 @@ function kmkBungVisibleOnCalendar(bn) {
 // Broj AKTIVNIH bungalova (za statistiku popunjenosti — ne računa isključene)
 function kmkActiveBungCount() {
   return Object.keys(B_CFG).filter(bn => kmkBungCanBook(bn)).length;
-}
-// Lista aktivnih bungalov brojeva
-function kmkActiveBungList() {
-  return Object.keys(B_CFG).filter(bn => kmkBungCanBook(bn)).sort((a,b)=>parseInt(a)-parseInt(b));
 }
 
 // Učitaj isključene bungalove iz Firebase
@@ -4296,7 +4483,7 @@ window.desktopSwapPlaces = async (id, targetBn) => {
     const batch = writeBatch(db);
     batch.update(doc(db,'reservations',resA.id), kmkCleanFirestoreData({ bungalovi: newA, updatedAt: new Date().toISOString(), updatedBy: curUser }));
     batch.update(doc(db,'reservations',resB.id), kmkCleanFirestoreData({ bungalovi: newB, updatedAt: new Date().toISOString(), updatedBy: curUser }));
-    // v2.8.0: prebaci i vlasništvo noćnih zaključavanja (reservationLocks) zajedno sa zamjenom.
+    // v2.8.3: prebaci i vlasništvo noćnih zaključavanja (reservationLocks) zajedno sa zamjenom.
     // Bez ovoga bi kasnija izmjena datuma bilo koje od ove dvije rezervacije lažno javljala
     // "Termin je u međuvremenu zauzet na drugom uređaju". Datumi su isti, pa se ključevi samo mijenjaju vlasnika.
     const _lockNow = new Date().toISOString();
@@ -4867,8 +5054,7 @@ function kmkDateAddDays(dateStr, days) {
   return (typeof kmkLocalDateInputValue === 'function') ? kmkLocalDateInputValue(d) : lDate(d);
 }
 const _kmkIsoDayRe = /^\d{4}-\d{2}-\d{2}$/;
-function _kmkUtcIso(ms) { if (Number.isNaN(ms)) return ''; const d = new Date(ms); if (d.getUTCFullYear() < 1000 || d.getUTCFullYear() > 9999) return ''; return d.toISOString().slice(0, 10); }
-// v2.8.0: provjera ispravnosti datuma bez pravljenja Date objekta (godina 1000–9999, stvaran dan u mjesecu)
+// v2.8.3: provjera ispravnosti datuma bez pravljenja Date objekta (godina 1000–9999, stvaran dan u mjesecu)
 function _kmkValidYMD(y, m, d) {
   if (!(y >= 1000 && y <= 9999 && m >= 1 && m <= 12 && d >= 1)) return false;
   const leap = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0));
@@ -4876,7 +5062,7 @@ function _kmkValidYMD(y, m, d) {
 }
 function kmkNightsBetween(ci, co) {
   if (!ci || !co || co <= ci) return 0;
-  // v2.8.0 OPTIMIZACIJA: jedna računska operacija (kalendarski UTC dani — bez uticaja ljetnog vremena)
+  // v2.8.3 OPTIMIZACIJA: jedna računska operacija (kalendarski UTC dani — bez uticaja ljetnog vremena)
   // umjesto petlje dan-po-dan koja je za svaki dan pravila novi Date objekat.
   // Za svaki neobičan/nevalidan datum koristi se stari način ispod — rezultat je uvijek identičan.
   const _a = String(ci), _b = String(co);
@@ -4929,7 +5115,7 @@ function kmkReservationLockKeys(data) {
   }
   return keys;
 }
-// v2.8.0: raspored rezervacije = samo datumi boravka + brojevi bungalova.
+// v2.8.3: raspored rezervacije = samo datumi boravka + brojevi bungalova.
 // Promjena naplate, cijene, imena ili napomene ne smije dirati date-lockove ako je raspored isti.
 function kmkReservationScheduleSignature(data) {
   const bungs = kmkCleanReservationBungalows(data?.bungalovi || [])
@@ -5024,7 +5210,7 @@ async function kmkSaveReservationAtomic(data, existingId) {
       if (snap.exists()) {
         const owner = snap.data()?.resId || '';
         if (owner && owner !== resId) {
-          // v2.8.0: provjeri da li vlasnik lock-a STVARNO zauzima ovaj bungalov te noći.
+          // v2.8.3: provjeri da li vlasnik lock-a STVARNO zauzima ovaj bungalov te noći.
           // Ako je vlasnik obrisan, otkazan ili premješten (npr. stara zamjena mjesta), lock je zastario
           // i smije se preuzeti. Ako ga stvarno zauzima — blokada ostaje (zaštita od duplog bukiranja).
           const ownerSnap = await tx.get(doc(db, 'reservations', owner));
@@ -5095,6 +5281,10 @@ function kmkIsClosedIcalReservation(r) {
 }
 function kmkIsCalendarBlock(r) {
   return !!(r && (r.closedManual || kmkIsClosedIcalReservation(r)));
+}
+// v2.9.0: pravi gost = nije otkazano i nije zatvaranje (ručno ili Booking "zatvoreno" iCal link)
+function kmkIsGuestStay(r) {
+  return !!(r && !r.cancelled && !kmkIsCalendarBlock(r));
 }
 function kmkConflictOverlapLabel(start, end) {
   const nights = kmkNightsBetween(start, end);
@@ -6006,10 +6196,10 @@ window.renderCal = function() {
   const calBungalows = Object.keys(B_CFG || {}).map(n => parseInt(n,10)).filter(Boolean)
     .filter(bn => kmkBungVisibleOnCalendar(bn))
     .sort((a,b)=>a-b);
-  // v2.8.0 OPTIMIZACIJA: rezervacije se jednom razvrstaju po bungalovu (isti redoslijed kao u listi),
+  // v2.8.3 OPTIMIZACIJA: rezervacije se jednom razvrstaju po bungalovu (isti redoslijed kao u listi),
   // pa svaka ćelija kalendara gleda samo rezervacije svog bungalova umjesto svih rezervacija.
   const _resByBung = new Map();
-  // v2.8.0: samo rezervacije koje dodiruju prikazani mjesec (ili danas — za tačkicu "zauzeto danas").
+  // v2.8.3: samo rezervacije koje dodiruju prikazani mjesec (ili danas — za tačkicu "zauzeto danas").
   // Isti rezultat, ali kalendar ne prolazi kroz sve godine rezervacija pri svakom crtanju.
   const _mFirst = lDate(new Date(yr, mo, 1)), _mEndExcl = lDate(new Date(yr, mo + 1, 1));
   activeReservations.forEach(r => {
@@ -6018,6 +6208,18 @@ window.renderCal = function() {
     (r.bungalovi || []).forEach(b => { const k = String(b && b.bungalov); if (seen.has(k)) return; seen.add(k); if (!_resByBung.has(k)) _resByBung.set(k, []); _resByBung.get(k).push(r); });
   });
 
+  // v2.8.3: rezervacije u konfliktu (crveni okvir na traci) — samo prikaz, logika konflikata netaknuta
+  const _cfIds = new Set();
+  try { (typeof _activeConflicts !== 'undefined' ? _activeConflicts : []).forEach(c => { if (c && c.a && c.a.id) _cfIds.add(String(c.a.id)); if (c && c.b && c.b.id) _cfIds.add(String(c.b.id)); }); } catch (e) {}
+  const _calExtra = (res, past, startsHere, nights, span) => {
+    let x = '';
+    if (past) x += ' cal-past';
+    if (!startsHere) x += ' cal-cont';
+    if (nights > span) x += ' cal-open-end';
+    if (_cfIds.has(String(res.id))) x += ' cal-conflict';
+    if (!res.paid && typeof kmkIsVirmanPending === 'function' && kmkIsVirmanPending(res)) x += ' cal-virman';
+    return x;
+  };
   // HEADER ROW
   let html='<div class="cal-row cal-row-hdr"><div class="cc hdr cc-corner cal-col-bung">B</div>';
   for (let d=1;d<=dim;d++) {
@@ -6087,7 +6289,8 @@ window.renderCal = function() {
         }
 
         const cellBg = past ? '#e6e8e6' : '#ffffff';
-        html+=`<div class="${cls}" style="grid-column:span ${span};position:relative;background:${cellBg}" onclick="showDet('${res.id}')">
+        cls += _calExtra(res, past, true, nights, span);
+        html+=`<div class="${cls}" style="grid-column:span ${span};position:relative;background:${cellBg};--sp:${span}" onclick="showDet('${res.id}')">
           ${dupBadge}
           ${curRole==='admin'&&!res.cancelled&&!res.icalLinkId?`<input type="checkbox" class="cal-res-chk" id="calchk-${res.id}" title="Označi za grupno otkazivanje" onclick="event.stopPropagation();toggleBulkSelect('${res.id}',this)" onchange="return false" style="position:absolute;top:4px;right:4px;width:13px;height:13px;cursor:pointer;z-index:10">`:'' }
           <div class="res-bar">
@@ -6115,7 +6318,8 @@ window.renderCal = function() {
         let dupBadge2='';
         if(dupCount>1){const dupIds2=allRes.map(r=>r.id).join('|');const dupTip2=allRes.map(r=>(r.name||'?')+' ('+fmtD(r.checkIn)+'→'+fmtD(r.checkOut)+')').join(' | ');dupBadge2=`<span class="dup-badge" title="${escHtml(dupTip2)}" onclick="event.stopPropagation();showDupList('${dupIds2}')">×${dupCount}</span>`;}
         const cellBg2 = past ? '#e6e8e6' : '#ffffff';
-        html+=`<div class="${cls}" style="grid-column:span ${span};position:relative;opacity:.88;background:${cellBg2}" onclick="showDet('${res.id}')">
+        cls += _calExtra(res, past, false, remNights, span);
+        html+=`<div class="${cls}" style="grid-column:span ${span};position:relative;opacity:.88;background:${cellBg2};--sp:${span}" onclick="showDet('${res.id}')">
           ${dupBadge2}
           <div class="res-bar">
             <div class="res-bar-border"></div>
@@ -6125,7 +6329,8 @@ window.renderCal = function() {
         skip=d+remNights; if(!isIcal2) tog=!tog;
       } else if(!res) {
         const freeBg = past ? '#e6e8e6' : today ? '#f0fdf4' : '#ffffff';
-        html+=`<div class="cc cal-free" style="background:${freeBg}" data-date="${ds}" data-bung="${bn}" title="Prevuci za novu rezervaciju"></div>`;
+        const _wd = dt.getDay(), _fx = (past ? ' cal-past' : '') + (today ? ' cal-today' : '') + ((_wd === 0 || _wd === 6) ? ' cal-we' : '');
+        html+=`<div class="cc cal-free${_fx}" style="background:${freeBg}" data-date="${ds}" data-bung="${bn}" title="Prevuci za novu rezervaciju"></div>`;
       }
     }
     html+='</div>';
@@ -6432,16 +6637,19 @@ window.renderDaily = function(dateStr) {
   var picker = document.getElementById('daily-date-picker');
   if (picker) picker.value = ts;
   document.getElementById('daily-date').textContent = fmtD(ts) + (isToday ? ' (danas)' : '');
-  const arr=reservations.filter(r=>r.checkIn===ts&&!r.cancelled);
-  const dep=reservations.filter(r=>r.checkOut===ts&&!r.cancelled);
-  const cur=reservations.filter(r=>r.checkIn<=ts&&r.checkOut>ts&&!r.cancelled);
+  // v2.9.0: zatvaranja (ručna i Booking "zatvoreno") nijesu gosti — ne idu u dolaske/odlaske/čišćenje,
+  // ali se i dalje broje kao zauzet bungalov (curAll) i prikazuju kao "Zatvoren" na mapi bungalova.
+  const arr=reservations.filter(r=>r.checkIn===ts&&kmkIsGuestStay(r));
+  const dep=reservations.filter(r=>r.checkOut===ts&&kmkIsGuestStay(r));
+  const curAll=reservations.filter(r=>r.checkIn<=ts&&r.checkOut>ts&&!r.cancelled);
+  const cur=curAll.filter(kmkIsGuestStay);
 
   // Duplikat mapa
   const bMap={};
   arr.forEach(r=>r.bungalovi?.forEach(b=>{ if(!bMap[b.bungalov]) bMap[b.bungalov]=[]; bMap[b.bungalov].push(r.id); }));
 
   // Pre-calculate naplata stats za sažetak
-  const _activeOnDay = reservations.filter(r => !r.cancelled && !r.closedManual && r.checkIn <= ts && r.checkOut > ts);
+  const _activeOnDay = reservations.filter(r => kmkIsGuestStay(r) && r.checkIn <= ts && r.checkOut > ts);
   const _virmanActive = _activeOnDay.filter(r => kmkIsVirmanPending(r));
   const _unpaidActive = _activeOnDay.filter(r => kmkIsOrdinaryUnpaid(r));
   const _overdueAll = reservations.filter(r => kmkIsOrdinaryUnpaid(r) && r.checkOut <= ts && r.checkIn < ts);
@@ -6458,7 +6666,7 @@ window.renderDaily = function(dateStr) {
   // Statistika popunjenosti koristi SAMO aktivne bungalove (isključene se ne broje)
   const totalBungs = (typeof kmkActiveBungCount === 'function') ? kmkActiveBungCount() : (Object.keys(B_CFG||{}).length || 13);
   const occupiedBungs = new Set();
-  cur.forEach(r => (r.bungalovi||[]).forEach(b => {
+  curAll.forEach(r => (r.bungalovi||[]).forEach(b => {
     // Ne broji isključene bungalove u popunjenost (čak i ako imaju rezervaciju u režimu B)
     if (typeof kmkBungCanBook === 'function' && !kmkBungCanBook(b.bungalov)) return;
     occupiedBungs.add(b.bungalov);
@@ -6468,29 +6676,65 @@ window.renderDaily = function(dateStr) {
   const depBungs = new Set();
   dep.forEach(r => (r.bungalovi||[]).forEach(b => depBungs.add(b.bungalov)));
 
-  // ══ STAVKA 1: DNEVNI SAŽETAK (klikabilne kartice) ══════════════════════
-  const sumCard = (icon, label, value, color, target) => `
-    <div ${target?`onclick="document.getElementById('${target}')?.scrollIntoView({behavior:'smooth',block:'start'})" style="cursor:pointer;`:'style="'}background:#fff;border:1px solid #e7ede5;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;transition:transform .12s,box-shadow .12s,border-color .12s" ${target?`onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(30,50,30,.1)';this.style.borderColor='${color}'" onmouseout="this.style.transform='';this.style.boxShadow='';this.style.borderColor='#e7ede5'"`:''}>
-      <div style="width:38px;height:38px;border-radius:10px;background:${color}1a;display:flex;align-items:center;justify-content:center;font-size:1.1em;flex-shrink:0">${icon}</div>
-      <div style="min-width:0;flex:1">
-        <div style="font-size:.7em;font-weight:700;color:#8a9888;text-transform:uppercase;letter-spacing:.03em">${label}</div>
-        <div style="font-size:1.05em;font-weight:800;color:#1a2e1a;line-height:1.2;margin-top:1px">${value}</div>
-      </div>
-      ${target?`<span style="color:#c4d2c6;font-size:1.1em;flex-shrink:0">›</span>`:''}
-    </div>`;
-
-  let html = `<div style="background:linear-gradient(135deg,#f0f7f2,#f7faf5);border:1px solid #e0ebe2;border-radius:16px;padding:18px 20px;margin-bottom:18px">
-    <div style="font-weight:800;font-size:1em;color:#1a2e1a;margin-bottom:14px;display:flex;align-items:center;gap:8px">📊 Dnevni sažetak</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
-      ${sumCard('👋','Dolazi', `${arr.length} ${arr.length===1?'gost':'gostiju'} · ${arrPersons} os.`, '#52b788', 'sec-arrivals')}
-      ${sumCard('🧹','Odlazi', `${dep.length} ${dep.length===1?'gost':'gostiju'} · ${depBungs.size} za čišćenje`, '#3c897a', 'sec-departures')}
-      ${sumCard('🏠','Zauzeto', `${occupiedBungs.size}/${totalBungs} · ${occPct}%`, '#40916c', 'sec-occupied')}
-      ${sumCard('💰','Naplaćeno'+(isToday?' danas':''), `€${_paidTodaySum.toFixed(0)} (${_ordinaryPaidToday.length})`, '#27ae60', null)}
-      ${_virmanPaidToday.length > 0 ? sumCard('🏦','Virman plaćeno'+(isToday?' danas':''), `€${_virmanPaidSum.toFixed(0)} (${_virmanPaidToday.length})`, '#2e8b57', null) : ''}
-      ${_unpaidActive.length + _overdueAll.length > 0 ? sumCard('💳','Nije naplaćeno', `€${_unpaidSum.toFixed(0)} (${_unpaidActive.length + _overdueAll.length})`, '#e67e22', 'sec-arrivals') : ''}
-      ${_virmanActive.length > 0 ? sumCard('🏦','Čeka virman', `€${_virmanSum.toFixed(0)} (${_virmanActive.length})`, '#b8860b', null) : ''}
-      ${_overdueAll.length > 0 ? sumCard('⚠️','Zaostali dugovi', `€${_overdueSum.toFixed(0)} (${_overdueAll.length})`, '#c62828', null) : ''}
-    </div>
+  // ══ v2.8.3: NOVI VRH DNEVNOG PREGLEDA — admin vidi sve brojke, radnik posao i svoju kasu ══
+  // (sve ispod — dolasci, odlasci/čišćenje, pregled naplate, plaćeno ranije, zaostali — ostaje isto)
+  const _adm = (typeof curRole !== 'undefined' && curRole === 'admin');
+  const _eur = v => String(Math.round(Number(v) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+  const _sumP = list => list.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
+  const _uName = u => (appUsers && appUsers[u] && appUsers[u].name) || u || '—';
+  const _byOp = {};
+  _ordinaryPaidToday.forEach(r => { const k = r.paidBy || '—'; _byOp[k] = (_byOp[k] || 0) + (parseFloat(r.price) || 0); });
+  const _opTxt = Object.entries(_byOp).sort((a, b) => b[1] - a[1]).map(([k, v]) => escHtml(_uName(k)) + ' ' + _eur(v)).join(' · ');
+  const _paidEarlier = _activeOnDay.filter(r => r.paid && kmkPaidDateKey(r) && kmkPaidDateKey(r) < ts);
+  const _unpaidActiveSum = _sumP(_unpaidActive);
+  const _paidTodayTotal = _paidTodaySum + _virmanPaidSum;
+  const _toCollect = _unpaidActiveSum + _virmanSum;
+  const _myPaid = _ordinaryPaidToday.filter(r => r.paidBy && r.paidBy === curUser);
+  const _arrN = arr, _depN = dep; // v2.9.0: arr/dep već sadrže samo goste (bez zatvaranja)
+  const _kpi = (label, value, sub, tone, target) => `<button type="button" class="kd-kpi${tone ? ' ' + tone : ''}"${target ? ` onclick="document.getElementById('${target}')?.scrollIntoView({behavior:'smooth',block:'start'})"` : ''}><span class="kd-kpi-l">${label}</span><span class="kd-kpi-v">${value}</span><span class="kd-kpi-s">${sub}</span></button>`;
+  // Mapa bungalova za izabrani dan
+  const _bList = Object.keys(B_CFG || {}).map(n => parseInt(n, 10)).filter(Boolean)
+    .filter(bn => typeof kmkBungVisibleOnCalendar !== 'function' || kmkBungVisibleOnCalendar(bn)).sort((a, b) => a - b);
+  const _onB = (bn, pred) => reservations.find(r => !r.cancelled && (r.bungalovi || []).some(b => String(b.bungalov) === String(bn)) && pred(r));
+  const _ST = { free: 'Slobodan', arr: 'Dolazi', busy: 'Zauzet', dep: 'Odlazi', turn: 'Izmjena', closed: 'Zatvoren' };
+  let _freeNames = [];
+  const _tiles = _bList.map(bn => {
+    const cl = _onB(bn, r => kmkIsCalendarBlock(r) && r.checkIn <= ts && r.checkOut > ts);
+    const ar = _onB(bn, r => !kmkIsCalendarBlock(r) && r.checkIn === ts);
+    const dp = _onB(bn, r => !kmkIsCalendarBlock(r) && r.checkOut === ts);
+    const st = _onB(bn, r => !kmkIsCalendarBlock(r) && r.checkIn < ts && r.checkOut > ts);
+    const k = cl ? 'closed' : (ar && dp) ? 'turn' : ar ? 'arr' : dp ? 'dep' : st ? 'busy' : 'free';
+    if (k === 'free') _freeNames.push('B' + bn);
+    const res = ar || st || dp || cl;
+    const who = res ? escHtml(String(res.name || '').slice(0, 16)) : '';
+    const act = res ? `showDet('${String(res.id).replace(/'/g, '')}')` : `goTabDirect('add')`;
+    return `<button type="button" class="kd-tile kd-${k}" onclick="${act}" title="B${bn} · ${_ST[k]}${who ? ' · ' + who : ''}"><span class="kd-tile-b">B${bn}</span><span class="kd-tile-s">${_ST[k]}</span><span class="kd-tile-w">${who || '&nbsp;'}</span></button>`;
+  }).join('');
+  const _kpis = _adm ? [
+    _kpi('Dolaze', String(_arrN.length), arrPersons + ' osoba', '', 'sec-arrivals'),
+    _kpi('Odlaze', String(_depN.length), depBungs.size + ' za čišćenje', '', 'sec-departures'),
+    _kpi('Zauzeto', occupiedBungs.size + ' / ' + totalBungs, occPct + '%', 'ok', 'sec-occupied'),
+    _kpi('Naplaćeno ' + (isToday ? 'danas' : fmtD(ts)), _eur(_paidTodayTotal), 'gotovina ' + _eur(_paidTodaySum) + ' · virman ' + _eur(_virmanPaidSum), 'ok'),
+    _kpi('Još za naplatu', _eur(_toCollect), (_unpaidActive.length + _virmanActive.length) + ' rez. u boravku', 'warn'),
+    _kpi('Zaostali dugovi', _eur(_overdueSum), _overdueAll.length + ' — gost otišao', _overdueAll.length ? 'bad' : '')
+  ] : [
+    _kpi('Dolaze', String(_arrN.length), arrPersons + ' osoba', '', 'sec-arrivals'),
+    _kpi('Odlaze', String(_depN.length), depBungs.size + ' za čišćenje', '', 'sec-departures'),
+    _kpi('Zauzeto', occupiedBungs.size + ' / ' + totalBungs, _freeNames.length ? 'slobodno ' + _freeNames.join(', ') : 'sve zauzeto', 'ok', 'sec-occupied'),
+    _kpi('Za naplatiti', _eur(_unpaidActiveSum), _unpaidActive.length + ' gost(a) u boravku', 'warn'),
+    _kpi('Ja sam naplatio', _eur(_sumP(_myPaid)), _myPaid.length + ' uplata ' + (isToday ? 'danas' : fmtD(ts)), 'ok')
+  ];
+  const _seg = (v, c) => { const tot = _paidTodayTotal + _toCollect; return tot > 0 && v > 0 ? `<span style="width:${(v / tot * 100).toFixed(1)}%;background:${c}"></span>` : ''; };
+  const _band = _adm ? '' : `<section class="kd-mine">
+      <span class="kd-mine-av">${escHtml(String(_uName(curUser)).split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase())}</span>
+      <div><strong>Moja kasa ${isToday ? 'danas' : fmtD(ts)}: ${_eur(_sumP(_myPaid))}</strong>
+        <small>${_myPaid.length ? _myPaid.slice(0, 5).map(r => escHtml(String(r.name || '').slice(0, 18)) + ' ' + _eur(r.price)).join(' · ') + ' — predaj adminu na kraju dana' : 'Još nema tvojih uplata za ovaj dan.'}</small></div></section>`;
+  let html = `<div class="kd-hero">
+    <div class="kd-kpis ${_adm ? 'six' : 'five'}">${_kpis.join('')}</div>
+    ${_band}
+    <section class="kd-map-wrap"><div class="kd-map-h"><h3>Bungalovi ${isToday ? 'danas' : fmtD(ts)}</h3>
+      <span class="kd-legend"><i class="kd-free"></i>Slobodan <i class="kd-arr"></i>Dolazi <i class="kd-busy"></i>Zauzet <i class="kd-dep"></i>Odlazi <i class="kd-turn"></i>Izmjena <i class="kd-closed"></i>Zatvoren</span></div>
+      <div class="kd-map">${_tiles}</div></section>
   </div>`;
 
   // ══ POBOLJŠAN mkItem — sa timeline plaćanja i jačim bojama ══════════
@@ -7066,9 +7310,12 @@ window.printDaily = function() {
   var picker = document.getElementById('daily-date-picker');
   var now = (picker && picker.value) ? new Date(picker.value + 'T00:00:00') : new Date();
   const ts=lDate(now);
-  const arr=reservations.filter(r=>r.checkIn===ts&&!r.cancelled);
-  const dep=reservations.filter(r=>r.checkOut===ts&&!r.cancelled);
-  const cur=reservations.filter(r=>r.checkIn<=ts&&r.checkOut>ts&&!r.cancelled);
+  // v2.9.0: zatvaranja (ručna i Booking "zatvoreno") nijesu gosti — ne idu u dolaske/odlaske/čišćenje,
+  // ali se i dalje broje kao zauzet bungalov (curAll) i prikazuju kao "Zatvoren" na mapi bungalova.
+  const arr=reservations.filter(r=>r.checkIn===ts&&kmkIsGuestStay(r));
+  const dep=reservations.filter(r=>r.checkOut===ts&&kmkIsGuestStay(r));
+  const curAll=reservations.filter(r=>r.checkIn<=ts&&r.checkOut>ts&&!r.cancelled);
+  const cur=curAll.filter(kmkIsGuestStay);
 
   // Skupi sve bungalove koji se čiste (odlasci) i u koje dolaze gosti
   const cleaningBungs = {};
@@ -7205,8 +7452,8 @@ window.printSimple = function() {
   const picker = document.getElementById('daily-date-picker');
   if (picker && !picker.value) picker.value = ts;
 
-  const dep = reservations.filter(r => r.checkOut === ts && !r.cancelled);
-  const arr = reservations.filter(r => r.checkIn === ts && !r.cancelled);
+  const dep = reservations.filter(r => r.checkOut === ts && kmkIsGuestStay(r)); // v2.9.0: bez zatvaranja
+  const arr = reservations.filter(r => r.checkIn === ts && kmkIsGuestStay(r));
 
   // Debug: logiraj šta se nađe
   console.log('[printSimple] Datum:', ts, '| Odlasci:', dep.length, '| Dolasci:', arr.length);
@@ -7696,7 +7943,7 @@ window.confirmMerge = async function() {
     // Popuni formu sa svim bungalovima da korisnik vidi rezultat i doradi podatke.
     // priceManual = false → dozvoli da recalc() automatski izračuna cijenu za SVE spojene
     // bungalove sa tačnim brojem gostiju (bug fix: ranije je ostajalo na staroj cijeni).
-    editId = editId; priceManual = false;
+    priceManual = false;
     window._mergedBungUids = {};
     mainBungs.forEach(b => { if (b.icalUid) window._mergedBungUids[String(b.bungalov)] = b.icalUid; });
     window._mergedAllUids = allUidsFinal;
@@ -7740,73 +7987,94 @@ window.confirmMerge = async function() {
 window.showDet = id => {
   const r=reservations.find(x=>x.id===id); if(!r) return;
   const n=nights(r.checkIn,r.checkOut);
-  const bl=r.bungalovi?.map(b=>{
-    const g=[b.adults&&`${b.adults} odr.`,b.children&&`${b.children} dj.`,b.babies&&`${b.babies} beba`].filter(Boolean).join(', ');
-    const nt=b.notes?`<div style="margin-top:4px;font-size:.85em;color:#8a7a4a;background:#fffbe9;padding:4px 8px;border-radius:6px">📝 ${escHtml(b.notes)}</div>`:'';
-    return `<div style="padding:10px 12px;background:#f3f8f4;border:1px solid #e0ebe2;border-radius:10px;margin-top:7px">
-      <div style="display:flex;align-items:center;gap:8px">
-        <span style="background:#40916c;color:#fff;font-weight:800;font-size:.82em;padding:3px 9px;border-radius:7px">B${b.bungalov}</span>
-        <span style="color:#3a5240;font-size:.9em">${b.beds} kreveta${g?' · '+g:''}</span>
-      </div>${nt}</div>`;
-  }).join('')||'<span style="color:#999">N/A</span>';
-  const svc=[r.services?.polupansion&&'Polupansion',r.services?.fullPansion&&'Full Pansion',r.services?.lunchPaket&&'Lunch'].filter(Boolean).join(', ');
-
-  const infoRow = (icon, label, value) => value ? `
-    <div style="display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f0f3ef">
-      <span style="font-size:1.05em;width:22px;text-align:center;flex-shrink:0">${icon}</span>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:.72em;font-weight:700;color:#8a9888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px">${label}</div>
-        <div style="font-size:.95em;color:#2a3a2a;font-weight:500">${value}</div>
+  // v2.8.3: NOVI PRIKAZ DETALJA — isti podaci i ista dugmad (Izmijeni, Otkaži), plus obračun, plaćanje, kontakt
+  const E2 = v => '€' + (parseFloat(v) || 0).toFixed(2);
+  const DN = ['Ned','Pon','Uto','Sri','Čet','Pet','Sub'];
+  const dWk = s => { const d = new Date(String(s) + 'T00:00:00'); return isNaN(d) ? '' : DN[d.getDay()]; };
+  const uName = u => (appUsers && appUsers[u] && appUsers[u].name) || u || '';
+  const isAdm = curRole === 'admin';
+  const ap = (typeof getActivePrices === 'function') ? getActivePrices(r.checkIn) : [];
+  let calcSum = 0;
+  const bl = (r.bungalovi || []).map(b => {
+    const g = [b.adults && `${b.adults} odr.`, b.children && `${b.children} dj.`, b.babies && `${b.babies} beba`].filter(Boolean).join(' · ');
+    let pr = null; try { pr = calcPrice(parseInt(b.bungalov, 10), b.adults || 0, b.children || 0, b.babies || 0, n, ap); } catch (e) {}
+    if (pr && pr.total) calcSum += pr.total;
+    const nt = b.notes ? `<div class="kdet-note">📝 ${escHtml(b.notes)}</div>` : '';
+    return `<div class="kdet-bung"><div class="kdet-bung-h"><span class="kdet-chip">B${escHtml(b.bungalov)}</span>
+        <span class="kdet-bung-g">${g || '—'}</span>${b.beds ? `<span class="kdet-muted">${escHtml(b.beds)} kreveta</span>` : ''}</div>
+        ${pr && pr.lines && pr.lines.length ? `<div class="kdet-lines">${pr.lines.map(l => `<div>${l}</div>`).join('')}</div>` : ''}${nt}</div>`;
+  }).join('') || '<span class="kdet-muted">Nema bungalova</span>';
+  const svc = [r.services?.polupansion && 'Polupansion', r.services?.fullPansion && 'Full Pansion', r.services?.lunchPaket && 'Lunch'].filter(Boolean).join(', ');
+  const price = parseFloat(r.price || 0);
+  const manual = calcSum > 0 && Math.abs(calcSum - price) > 0.5;
+  const isVirmanPend = typeof kmkIsVirmanPending === 'function' && kmkIsVirmanPending(r);
+  const method = r.paid ? ((typeof kmkHasVirmanFlag === 'function' && kmkHasVirmanFlag(r)) ? 'Virman' : (r.paidMethod === 'kartica' ? 'Kartica' : 'Gotovina')) : '';
+  const paidDay = (typeof kmkPaidDateKey === 'function' && kmkPaidDateKey(r)) || '';
+  const pills = [
+    r.cancelled ? '<span class="kdet-pill bad">Otkazano</span>' : '',
+    r.paid && !r.cancelled ? `<span class="kdet-pill ok">Plaćeno · ${method}</span>` : '',
+    isVirmanPend && !r.cancelled ? '<span class="kdet-pill virman">Virman čeka uplatu</span>' : '',
+    !r.paid && !isVirmanPend && !r.cancelled ? '<span class="kdet-pill warn">Nije plaćeno</span>' : '',
+    r.confirmed && !r.cancelled ? '<span class="kdet-pill">Potvrđeno</span>' : '',
+    !r.confirmed && !r.paid && !r.cancelled ? '<span class="kdet-pill">Na čekanju</span>' : '',
+    r.icalLinkId ? '<span class="kdet-pill booking">Booking.com</span>' : '',
+    (r.bungalovi || []).length > 1 ? '<span class="kdet-pill">Spojena · ' + r.bungalovi.length + ' bungalova</span>' : ''
+  ].join('');
+  const phoneDigits = String(r.phone || '').replace(/[^\d]/g, '');
+  const meta = [r.createdAt ? 'Kreirano ' + fmtD(String(r.createdAt).slice(0, 10)) + (r.createdBy ? ' · ' + escHtml(uName(r.createdBy)) : '') : '',
+                r.updatedAt ? 'Izmijenjeno ' + fmtD(String(r.updatedAt).slice(0, 10)) + (r.updatedBy ? ' · ' + escHtml(uName(r.updatedBy)) : '') : ''].filter(Boolean).join(' &nbsp;·&nbsp; ');
+  const rid = String(r.id).replace(/'/g, '');
+  document.getElementById('m-body').innerHTML = `
+    <div class="kdet">
+      <div class="kdet-head">
+        <h3 class="kdet-name">${escHtml(r.name)}</h3>
+        <div class="kdet-pills">${pills}</div>
+        ${meta ? `<div class="kdet-meta">${meta}</div>` : ''}
       </div>
-    </div>` : '';
-
-  document.getElementById('m-body').innerHTML=`
-    <div style="margin-bottom:18px">
-      <h3 style="font-size:1.35em;font-weight:900;color:#1a2e1a;margin:0 0 10px">${escHtml(r.name)}</h3>
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        ${r.cancelled?'<span class="badge b-canc">❌ Otkazano</span>':''}
-        ${r.paid&&!r.cancelled?'<span class="badge b-paid">💰 Plaćeno</span>':''}
-        ${r.virman && !r.paid && !r.cancelled?'<span class="badge b-virman">🏦 Virman čeka uplatu</span>':''}
-        ${r.confirmed&&!r.paid&&!r.cancelled?'<span class="badge b-conf">✓ Potvrđeno</span>':''}
-        ${!r.confirmed&&!r.paid&&!r.cancelled?'<span class="badge b-pend">⏳ Na čekanju</span>':''}
-        ${r.icalLinkId?'<span class="badge" style="background:#e8eef9;color:#1a3a7a">🌐 Booking.com</span>':''}
+      <div class="kdet-dates">
+        <div><span>Dolazak</span><strong>${dWk(r.checkIn)} ${fmtD(r.checkIn)}</strong></div>
+        <div class="kdet-n">${n} ${n === 1 ? 'noć' : 'noći'}</div>
+        <div class="r"><span>Odlazak</span><strong>${dWk(r.checkOut)} ${fmtD(r.checkOut)}</strong></div>
       </div>
-    </div>
-
-    <div style="background:linear-gradient(135deg,#f0f7f2,#f7faf5);border:1px solid #e0ebe2;border-radius:14px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <div style="text-align:center;flex:1">
-        <div style="font-size:.7em;font-weight:700;color:#8a9888;text-transform:uppercase">Dolazak</div>
-        <div style="font-size:1.05em;font-weight:800;color:#1a4332;margin-top:2px">${fmtD(r.checkIn)}</div>
+      <div class="kdet-grid">
+        <section>
+          <h4>Bungalovi i gosti</h4>${bl}
+          <h4>Kontakt</h4>
+          <div class="kdet-rows">
+            <div><span>Telefon</span><strong>${r.phone ? `<a href="${kmkSafeTelHref(r.phone)}">${escHtml(r.phone)}</a>` : '—'}</strong></div>
+            ${r.country ? `<div><span>Zemlja</span><strong>${escHtml(r.country)}</strong></div>` : ''}
+            <div><span>Kanal</span><strong>${escHtml(r.channel || '—')}</strong></div>
+            ${svc ? `<div><span>Usluge</span><strong>${escHtml(svc)}</strong></div>` : ''}
+          </div>
+          ${r.phone ? `<div class="kdet-actions-sm"><a class="kdet-btn" href="${kmkSafeTelHref(r.phone)}">📞 Pozovi</a>${phoneDigits.length >= 8 ? `<a class="kdet-btn" href="https://wa.me/${phoneDigits}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}</div>` : ''}
+          ${r.notes ? `<h4>Napomena</h4><div class="kdet-note big">${escHtml(r.notes)}</div>` : ''}
+        </section>
+        <section>
+          <div class="kdet-box">
+            <h4>Cijena</h4>
+            <div class="kdet-total"><span>Ukupno</span><strong>${E2(price)}</strong></div>
+            ${calcSum > 0 ? `<div class="kdet-muted">Po cjenovniku: ${E2(calcSum)}${manual ? ' — <b>cijena je ručno upisana</b>' : ' ✓'}</div>` : ''}
+          </div>
+          <div class="kdet-box ${r.paid ? 'paid' : isVirmanPend ? 'virman' : 'unpaid'}">
+            <h4>Plaćanje</h4>
+            ${r.paid ? `<div class="kdet-rows">
+                <div><span>Status</span><strong>Plaćeno</strong></div>
+                <div><span>Način</span><strong>${method}</strong></div>
+                ${paidDay ? `<div><span>Datum</span><strong>${fmtD(paidDay)}</strong></div>` : ''}
+                ${r.paidBy ? `<div><span>Naplatio</span><strong>${escHtml(uName(r.paidBy))}</strong></div>` : ''}
+              </div>` : `<div class="kdet-due">${isVirmanPend ? 'Čeka uplatu virmanom' : 'Za naplatu'}: <strong>${E2(price)}</strong></div>
+              ${!r.cancelled ? `<div class="kdet-actions-sm">
+                <button type="button" class="kdet-btn primary" onclick="closeDetModal();kmkOpenOperatorPicker('${rid}',false)">💶 Naplati</button>
+                ${isAdm && !isVirmanPend ? `<button type="button" class="kdet-btn" onclick="closeDetModal();kmkMarkVirman('${rid}')">🏦 Virman</button>` : ''}
+                ${isAdm && isVirmanPend ? `<button type="button" class="kdet-btn" onclick="closeDetModal();kmkMarkVirmanPaid('${rid}')">✅ Virman plaćen</button>` : ''}
+              </div>` : ''}`}
+          </div>
+        </section>
       </div>
-      <div style="text-align:center;color:#40916c">
-        <div style="font-size:1.3em">→</div>
-        <div style="font-size:.72em;font-weight:700;background:#40916c;color:#fff;padding:2px 10px;border-radius:20px">${n} noći</div>
+      <div class="kdet-foot">
+        ${isAdm && !r.cancelled ? `<button class="bs bs-del" onclick="delRes('${r.id}');closeDetModal()">🗑️ Otkaži</button>` : '<span></span>'}
+        <button class="bs bs-edit" onclick="editRes('${r.id}');closeDetModal()">✏️ Izmijeni</button>
       </div>
-      <div style="text-align:center;flex:1">
-        <div style="font-size:.7em;font-weight:700;color:#8a9888;text-transform:uppercase">Odlazak</div>
-        <div style="font-size:1.05em;font-weight:800;color:#1a4332;margin-top:2px">${fmtD(r.checkOut)}</div>
-      </div>
-    </div>
-
-    <div style="margin-bottom:14px">
-      <div style="font-size:.72em;font-weight:700;color:#8a9888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">🏡 Bungalovi</div>
-      ${bl}
-    </div>
-
-    <div style="background:#fafcf9;border-radius:12px;padding:4px 14px;margin-bottom:18px">
-      ${infoRow('💶', 'Cijena', `<span style="font-size:1.15em;font-weight:800;color:#2d6a4f">€${parseFloat(r.price||0).toFixed(2)}</span>`)}
-      ${infoRow('📞', 'Telefon', r.phone?`<a href="${kmkSafeTelHref(r.phone)}" style="color:#2d6a4f;text-decoration:none;font-weight:600">${escHtml(r.phone)}</a>`:'')}
-      ${infoRow('🌍', 'Zemlja', r.country?escHtml(r.country):'')}
-      ${infoRow('📡', 'Kanal', escHtml(r.channel || '—'))}
-      ${infoRow('🍽️', 'Usluge', svc)}
-      ${infoRow('📝', 'Napomene', r.notes?escHtml(r.notes):'')}
-    </div>
-
-    <div style="display:flex;gap:9px;flex-wrap:wrap">
-       <button class="bs bs-edit" onclick="editRes('${r.id}');closeDetModal()">✏️ Izmijeni</button>
-       ${curRole==='admin'?`
-         ${!r.cancelled?`<button class="bs bs-del" onclick="delRes('${r.id}');closeDetModal()">🗑️ Otkaži</button>`:''}
-       `:''}
     </div>`;
   document.getElementById('m-details').classList.add('open');
 };
@@ -7814,7 +8082,7 @@ window.closeDetModal=()=>document.getElementById('m-details').classList.remove('
 
 // ── STATISTICS ───────────────────────────────────────────────
 // ══════════════════════════════════════════════════════════════════
-// v2.8.0 — STATISTIKA I FINANSIJE: jedno jezgro za sve brojke
+// v2.8.3 — STATISTIKA I FINANSIJE: jedno jezgro za sve brojke
 // Pravilo: rezervacija pripada periodu/mjesecu u kojem je DOLAZAK (check-in).
 // Tako se nijedan iznos ne broji dva puta (npr. boravak 28.9–3.10 ide samo u septembar).
 // Kategorije naplate se međusobno isključuju i zbir im je uvijek "Ugovoreno":
@@ -7876,7 +8144,7 @@ function kmkStatsCompute(all, rng, today) {
     return o;
   };
   // Fizička popunjenost: zauzete bungalov-noći unutar [a, b] (uključivo) / (13 × dana)
-  // v2.8.0: datumi svake rezervacije se pretvore u broj dana JEDNOM; popunjenost se zatim računa samo brojevima
+  // v2.8.3: datumi svake rezervacije se pretvore u broj dana JEDNOM; popunjenost se zatim računa samo brojevima
   const _dn = str => { const v = Date.UTC(+str.slice(0, 4), +str.slice(5, 7) - 1, +str.slice(8, 10)); return Math.round(v / 86400000); };
   const _actDays = allAct.map(r => ({ s: _dn(r.checkIn), e: _dn(r.checkOut), b: (r.bungalovi || []).map(x => String(x.bungalov)) }))
     .filter(x => !Number.isNaN(x.s) && !Number.isNaN(x.e));
@@ -7904,7 +8172,7 @@ function kmkStatsCompute(all, rng, today) {
   // Po mjesecima (mjesec dolaska)
   const mkeys = new Set(act.map(r => r.checkIn.slice(0, 7)));
   if (rng.from && rng.to) { const d = new Date(rng.from.slice(0, 7) + '-01T00:00:00'); while (lDate(d).slice(0, 7) <= rng.to.slice(0, 7)) { mkeys.add(lDate(d).slice(0, 7)); d.setMonth(d.getMonth() + 1); } }
-  // v2.8.0: rezervacije se razvrstaju po mjesecu dolaska JEDNOM (ranije: prolaz kroz sve za svaki mjesec)
+  // v2.8.3: rezervacije se razvrstaju po mjesecu dolaska JEDNOM (ranije: prolaz kroz sve za svaki mjesec)
   const _byMonth = new Map();
   act.forEach(r => { const k = r.checkIn.slice(0, 7); if (!_byMonth.has(k)) _byMonth.set(k, []); _byMonth.get(k).push(r); });
   // i za popunjenost: svaka rezervacija se upiše u mjesece koje stvarno dodiruje
@@ -8371,7 +8639,7 @@ function renderAccounting() {
 
   // Filtriraj rezervacije po acc periodu (overlap logika)
   const accToIncl = lDate(new Date(new Date(accTo).getTime() + 86400000));
-  // v2.8.0: isto pravilo kao glavna statistika — rezervacija pripada periodu dolaska (bez duplog brojanja)
+  // v2.8.3: isto pravilo kao glavna statistika — rezervacija pripada periodu dolaska (bez duplog brojanja)
   let f = reservations.filter(r =>
     !r.cancelled && !r.closedManual && r.checkIn && r.checkOut &&
     r.checkIn >= accFrom && r.checkIn <= accTo
@@ -8379,7 +8647,7 @@ function renderAccounting() {
 
   // Izračunaj noći u periodu za svaku rezervaciju
   function nightsInPeriod(r) {
-    // v2.8.0: cijeli boravak (rezervacija je cijela u periodu dolaska) — taksa usklađena sa cijenom
+    // v2.8.3: cijeli boravak (rezervacija je cijela u periodu dolaska) — taksa usklađena sa cijenom
     return kmkNightsBetween(r.checkIn, r.checkOut);
   }
 
@@ -8393,7 +8661,7 @@ function renderAccounting() {
   // Ukupni sumari
   const totPrihod  = f.reduce((s,r) => s + (r.price||0), 0);
   const totNaplac  = f.filter(r=>r.paid).reduce((s,r) => s + (r.price||0), 0);
-  // v2.8.0: odvojeno virman / gotovina
+  // v2.8.3: odvojeno virman / gotovina
   const totNaplacVirman = f.filter(r=>r.paid && kmkHasVirmanFlag(r)).reduce((s,r) => s + (r.price||0), 0);
   const totNaplacCash   = totNaplac - totNaplacVirman;
   const totDug     = f.filter(r=>!r.paid).reduce((s,r) => s + (r.price||0), 0);
@@ -8565,7 +8833,7 @@ function _renderAccountingCharts(resv, accFrom, accTo) {
   resv.filter(r=>r.paid).forEach(r => {
     const mo = r.checkIn.substring(0,7);
     monthlyData[mo] = (monthlyData[mo]||0) + (r.price||0);
-    // v2.8.0: odvojeno gotovina / virman
+    // v2.8.3: odvojeno gotovina / virman
     if (kmkHasVirmanFlag(r)) monthlyVirman[mo] = (monthlyVirman[mo]||0) + (r.price||0);
     else monthlyCash[mo] = (monthlyCash[mo]||0) + (r.price||0);
   });
@@ -8790,7 +9058,7 @@ window.exportAccountingXLSX = () => {
   XLSX.utils.book_append_sheet(wb, ws2, 'Finansijski pregled');
 
   const month = now.toLocaleString('sr-Latn',{month:'long',year:'numeric'}).replace(' ','_');
-  // v2.8.0: list "Po mjesecima"
+  // v2.8.3: list "Po mjesecima"
   try {
     const _S = kmkStatsCompute(reservations, { from: accFrom, to: accTo }, lDate(new Date()));
     const _r2 = v => Math.round(v * 100) / 100;
@@ -9059,6 +9327,16 @@ function updNotif() {
     const time    = fmtDT(n.timestamp||new Date().toISOString());
     const tag     = isIcal ? '<span style="font-size:.7em;background:#f59e0b;color:#fff;padding:1px 5px;border-radius:4px;margin-left:4px">iCal</span>' : '';
 
+    // v2.9.0: direktne poruke (iCal upozorenja, izmjene radnika, konflikti) — ranije se prikazivala samo
+    // opšta labela bez teksta poruke. Sada se prikazuje sam tekst (escapovan).
+    if (n._directMsg) {
+      const who = user; // 'iCal Sync' / 'Automatska kontrola'; izmjena radnika već sadrži ime u poruci
+      return `<div class="notif-item" style="background:${bgColor};border-radius:8px;margin:6px 8px;padding:9px 11px;border-left:3px solid ${borderClr}">
+      <div style="font-size:.85em;line-height:1.4">${who ? '<strong>' + who + '</strong>' + tag + ' — ' : tag}${escHtml(n._directMsg)}</div>
+      <div style="font-size:.7em;color:#aaa;margin-top:3px">${time}</div>
+    </div>`;
+    }
+
     return `<div class="notif-item" style="background:${bgColor};border-radius:8px;margin:6px 8px;padding:9px 11px;border-left:3px solid ${borderClr}">
       <div style="font-size:.85em;line-height:1.4">
         ${ic[n.action]||'📌'} <strong>${user}</strong>${tag} — ${action}${resName?': <strong>'+resName+'</strong>':''}
@@ -9081,7 +9359,7 @@ function startAutoBackup() {
       });
     } catch (e) { console.warn('[Auto-backup] nije uspio:', e && e.message); return; }
     // N2: zadrži samo 10 najnovijih automatskih backup-ova — briši starije
-    // v2.8.0: čita se samo 25 najnovijih backup-a (ranije SVI — svaki sadrži sve rezervacije → MB preuzimanja).
+    // v2.8.3: čita se samo 25 najnovijih backup-a (ranije SVI — svaki sadrži sve rezervacije → MB preuzimanja).
     // Čišćenje se radi pri svakom backup-u, pa je 25 uvijek dovoljno da se nađu automatski backup-i preko 10.
     try {
       const snap = await getDocs(query(collection(db,'backups'),orderBy('timestamp','desc'),limit(25)));
@@ -9096,12 +9374,13 @@ function startAutoBackup() {
 }
 function stopAutoBackup() { if(autoBackupTimer){clearInterval(autoBackupTimer);autoBackupTimer=null;} }
 window.downloadBackup=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({reservations,history:hist,timestamp:new Date().toISOString(),version:'0.6'},null,2)],{type:'application/json'})); a.download=`backup-${lDate(new Date())}.json`; a.click(); alert('✅ Backup preuzet!'); };
-window.showRestoreModal=async()=>{ document.getElementById('m-restore').classList.add('open'); const snap=await getDocs(query(collection(db,'backups'),orderBy('timestamp','desc'))); backups=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('bk-list').innerHTML=!backups.length?'<div class="no-data">Nema backup-ova</div>':backups.slice(0,10).map(b=>`<div class="bk-item"><div><strong>${fmtDT(b.timestamp)}</strong><br><small>${b.type==='automatic'?'Automatski':'Ručni'} — ${b.createdBy} — ${b.reservations?.length||0} rezervacija</small></div><button class="bs bs-restore" onclick="restoreBk('${b.id}')">🔄 Vrati</button></div>`).join(''); };
+window.showRestoreModal=async()=>{ document.getElementById('m-restore').classList.add('open'); const snap=await getDocs(query(collection(db,'backups'),orderBy('timestamp','desc'),limit(30))); backups=snap.docs.map(d=>({id:d.id,...d.data()})); document.getElementById('bk-list').innerHTML=!backups.length?'<div class="no-data">Nema backup-ova</div>':backups.slice(0,10).map(b=>`<div class="bk-item"><div><strong>${fmtDT(b.timestamp)}</strong><br><small>${b.type==='automatic'?'Automatski':'Ručni'} — ${b.createdBy} — ${b.reservations?.length||0} rezervacija</small></div><button class="bs bs-restore" onclick="restoreBk('${b.id}')">🔄 Vrati</button></div>`).join(''); };
 window.closeRestModal=()=>document.getElementById('m-restore').classList.remove('open');
 window.restoreBk=async bid=>{
   const b=backups.find(x=>x.id===bid);
   if(!b?.reservations?.length){ alert('❌ Backup je prazan ili neispravan!'); return; }
   if(!confirm('⚠️ PAŽNJA: Ova akcija će obrisati '+reservations.length+' trenutnih rezervacija i zamijeniti ih sa '+b.reservations.length+' rezervacija iz backup-a.\n\nAkcija se NE MOŽE poništiti!\n\nNastaviti?')) return;
+  await kmkSafetyBackup('prije-vracanja'); // v2.9.0: trenutno stanje se čuva prije zamjene
   syncUI('sy','Vraćam...');
   let deleted=0, added=0;
   try {
@@ -9121,6 +9400,7 @@ window.restoreFile=()=>{
     let b;
     try { b=JSON.parse(e.target.result); } catch(err){ alert('❌ Neispravan JSON fajl: '+err.message); return; }
     if(!b?.reservations?.length){ alert('❌ Backup fajl ne sadrži rezervacije!'); return; }
+    await kmkSafetyBackup('prije-vracanja'); // v2.9.0: trenutno stanje se čuva prije zamjene
     syncUI('sy','Vraćam...');
     let deleted2=0, added2=0;
     try {
@@ -9145,8 +9425,6 @@ function fmtD(s) {
 }
 function fmtDT(s) { if(!s) return ''; const d=new Date(s); return `${fmtD(kmkLocalDateInputValue(d))} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function nights(a,b) { return Math.max(1, kmkNightsBetween(a,b)); }
-// Za statistiku i finansije — bez Math.max(1), vraća 0 za isti dan
-function nightsExact(a,b) { return Math.max(0, kmkNightsBetween(a,b)); }
 function lDate(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 
 // v2.4.22: paidAt mora biti lokalni datum/sat, ne UTC, da dnevna naplata oko ponoći ne ode u pogrešan dan.
@@ -9234,7 +9512,7 @@ window.goTab=(name,btn)=>{
 // Detekcija mobilnog
 function isMobile() { return window.innerWidth <= 768; }
 
-// v2.8.0: debounce za polja pretrage — lista se osvježi kad korisnik zastane sa kucanjem (150 ms),
+// v2.8.3: debounce za polja pretrage — lista se osvježi kad korisnik zastane sa kucanjem (150 ms),
 // a ne na svako slovo. Rezultat pretrage je isti, samo bez zastajkivanja pri brzom kucanju.
 const _kmkDebounceTimers = {};
 window.kmkDebounceCall = function(key, fn, ms) {
@@ -9245,15 +9523,6 @@ window.kmkDebounceCall = function(key, fn, ms) {
   }, ms || 150);
 };
 
-// Mob legenda toggle
-window.mobToggleLegend = () => {
-  const body = document.getElementById('mob-legend-body');
-  const btn  = document.getElementById('mob-legend-toggle');
-  if (!body || !btn) return;
-  const open = body.style.display === 'flex';
-  body.style.display = open ? 'none' : 'flex';
-  btn.textContent = open ? '+ Legenda boja' : '− Legenda boja';
-};
 
 // Mob Back — vraća na prethodni tab
 let _mobTabHistory = ['daily'];
@@ -10106,11 +10375,6 @@ function mobReservationPriceSignatureFromData(ci, co, bungalovi) {
     }).sort(function(a,b){ return parseInt(a.bungalov,10) - parseInt(b.bungalov,10); })
   });
 }
-function mobShouldPreserveExistingPrice(existing, ci, co, bungalovi) {
-  if (!existing || existing.price == null) return false;
-  return mobReservationPriceSignatureFromData(existing.checkIn, existing.checkOut, existing.bungalovi || []) ===
-         mobReservationPriceSignatureFromData(ci, co, bungalovi || []);
-}
 
 window.mobSaveReservation = async () => {
   if (_mobSubmitting) return;
@@ -10351,9 +10615,10 @@ function renderMobDaily(dateStr) {
   let mobDiv = document.getElementById('mob-daily-content');
   if (mobDiv) mobDiv.remove();
 
-  const arrivals   = reservations.filter(r => !r.cancelled && r.checkIn  === ts);
-  const departures = reservations.filter(r => !r.cancelled && r.checkOut === ts);
-  const occupied   = reservations.filter(r => !r.cancelled && r.checkIn  <  ts && r.checkOut > ts);
+  // v2.9.0: zatvaranja (ručna i Booking "zatvoreno") nijesu gosti — ne ulaze u dolaske/odlaske/u objektu
+  const arrivals   = reservations.filter(r => kmkIsGuestStay(r) && r.checkIn  === ts);
+  const departures = reservations.filter(r => kmkIsGuestStay(r) && r.checkOut === ts);
+  const occupied   = reservations.filter(r => kmkIsGuestStay(r) && r.checkIn  <  ts && r.checkOut > ts);
   const virmanPending = reservations.filter(r => kmkIsVirmanPending(r) && r.checkIn <= ts && r.checkOut >= ts);
   const unpaid     = reservations.filter(r => kmkIsOrdinaryUnpaid(r) && r.checkIn <= ts && r.checkOut >= ts);
   const nextDay    = new Date(_d); nextDay.setDate(_d.getDate() + 1);
@@ -10668,9 +10933,9 @@ window.mobPrintDaily = function(dateStr) {
   var ts = lDate(d);
   var dayLabel = d.toLocaleDateString('sr-Latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 
-  var arr = reservations.filter(r => !r.cancelled && r.checkIn  === ts);
-  var dep = reservations.filter(r => !r.cancelled && r.checkOut === ts);
-  var cur = reservations.filter(r => !r.cancelled && r.checkIn  <  ts && r.checkOut > ts);
+  var arr = reservations.filter(r => kmkIsGuestStay(r) && r.checkIn  === ts); // v2.9.0: bez zatvaranja
+  var dep = reservations.filter(r => kmkIsGuestStay(r) && r.checkOut === ts);
+  var cur = reservations.filter(r => kmkIsGuestStay(r) && r.checkIn  <  ts && r.checkOut > ts);
 
   function rows(list, label) {
     if (!list.length) return '<p style="color:#999;font-style:italic">/' + label + ' nema/</p>';
@@ -10771,14 +11036,6 @@ window.renderMobListFiltered = () => {
   if (el) el.innerHTML = renderMobCards(filtered);
 };
 
-window.mobDelRes = async (id, name) => {
-  if (!confirm('Otkazati rezervaciju za ' + name + '?')) return;
-  try {
-    await kmkDeleteReservationAtomic(id);
-    renderMobList();
-    renderMobDaily();
-  } catch(e) { alert('Greška: ' + e.message); }
-};
 
 // ── INIT MOBILNIH ELEMENATA PRI LOGIN ─────────────────
 // initMobileOnLogin uklonjena — nije se pozivala (logika je inline pri loginu)
@@ -11003,7 +11260,7 @@ window.detectConflicts = function() {
   const found = [];
   const foundKeys = new Set();
 
-  // v2.8.0 OPTIMIZACIJA (isti rezultat, isti redoslijed, isti ključevi):
+  // v2.8.3 OPTIMIZACIJA (isti rezultat, isti redoslijed, isti ključevi):
   // ranije se svaki par rezervacija poredio i za svaki par iznova pravio spisak bungalova (O(n²) uz alokacije).
   // Sada: bungalovi se računaju jednom, a parovi se traže samo unutar istog bungalova među rezervacijama
   // čiji se datumi preklapaju (sortirano po dolasku — čim sljedeća počne poslije odlaska, dalje se ne gleda).
@@ -11175,6 +11432,29 @@ function renderConflictsPane() {
 // Mobilni prikaz konflikata u "Više" sheet
 // renderMobConflicts uklonjena — updateConflictUI već radi isti posao (linija ~7168)
 
+// ── v2.9.0: ZAŠTITA MASOVNOG BRISANJA ──────────────────────
+// Potvrda upisom riječi (velika/mala slova i razmaci nisu bitni, Š/S isto)
+function kmkConfirmTyped(word, what) {
+  const norm = v => String(v || '').trim().toUpperCase().replace(/Š/g, 'S').replace(/\s+/g, ' ');
+  const typed = prompt('⚠️ ' + what + '\n\nAkcija je NEPOVRATNA. Za potvrdu upišite: ' + word);
+  if (typed === null) return false;
+  if (norm(typed) !== norm(word)) { alert('❌ Potvrda nije tačna — ništa nije obrisano.'); return false; }
+  return true;
+}
+// Sigurnosna kopija prije masovne izmjene: JSON fajl se preuzima na uređaj, a pokušava se i kopija u bazi
+// (kopija u bazi može biti prevelika za jedan dokument kod jako puno rezervacija — fajl je uvijek tu).
+async function kmkSafetyBackup(reason) {
+  const payload = { reservations, history: hist, timestamp: new Date().toISOString(), version: '0.6', type: reason, createdBy: curUser };
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    a.download = `backup-${reason}-${lDate(new Date())}.json`;
+    a.click();
+  } catch (e) { console.warn('[Sigurnosna kopija] fajl nije preuzet:', e && e.message); }
+  try { await addDoc(collection(db, 'backups'), payload); }
+  catch (e) { console.warn('[Sigurnosna kopija] kopija u bazi nije uspjela:', e && e.message); }
+}
+
 // ── BRISANJE RUČNIH REZERVACIJA (admin only) ──────────────
 window.deleteManualReservations = async () => {
   if (curRole !== 'admin') { alert('Samo admin može ovo uraditi.'); return; }
@@ -11188,7 +11468,11 @@ window.deleteManualReservations = async () => {
     if (typed !== savedPw) { alert('❌ Netačna lozinka. Brisanje otkazano.'); return; }
   } else {
     if (!confirm('Obrisati ' + manual.length + ' ručnih rezervacija? iCal ostaju. Akcija je nepovratna!')) return;
+    // v2.9.0: lozinka za brisanje se čuva po uređaju — bez nje traži se upisana riječ (ne može se slučajno potvrditi)
+    if (!kmkConfirmTyped('OBRISI', 'Brisanje ' + manual.length + ' ručnih rezervacija.')) return;
   }
+  // v2.9.0: automatska sigurnosna kopija PRIJE brisanja (fajl na uređaj + kopija u bazi)
+  await kmkSafetyBackup('prije-brisanja-rucnih');
 
   syncUI('sy', 'Brišem ručne rezervacije...');
   let deleted = 0;
@@ -11212,8 +11496,11 @@ window.deleteAllReservations = async () => {
     if (typed !== savedPw) { alert('❌ Netačna lozinka. Brisanje otkazano.'); return; }
   } else {
     if (!confirm('⚠️ PAŽNJA!\n\nObrisati SVIH ' + total + ' rezervacija?\n\nOva akcija je NEPOVRATNA!')) return;
-    if (!confirm('Jesi li siguran? Ovo briše SVE rezervacije i ne može se poništiti.')) return;
+    // v2.9.0: umjesto drugog "OK" traži se upisana riječ — sprečava slučajno brisanje svega
+    if (!kmkConfirmTyped('OBRISI SVE', 'Brišu se SVE rezervacije (' + total + ') i sva historija.')) return;
   }
+  // v2.9.0: automatska sigurnosna kopija PRIJE brisanja (fajl na uređaj + kopija u bazi)
+  await kmkSafetyBackup('prije-brisanja-svih');
 
   syncUI('sy', 'Brišem sve rezervacije...');
   let deleted = 0;
@@ -11239,212 +11526,6 @@ window.deleteAllReservations = async () => {
 
 let _mobCalView = localStorage.getItem('kmk_cal_view') || 'v1';
 let _v2SelectedDate = null; // datum koji je tapnut u V2
-
-// Postavi V1 ili V2 prikaz
-window.mobSetCalView_old = (view) => {
-  _mobCalView = view;
-  localStorage.setItem('kmk_cal_view', view);
-  _old_updateCalViewButtons();
-  _old_applyCalView();
-};
-
-function _old_updateCalViewButtons() {
-  const b1 = document.getElementById('mob-cal-v1-btn');
-  const b2 = document.getElementById('mob-cal-v2-btn');
-  const b3 = document.getElementById('mob-cal-v3-btn');
-  const btns = [b1, b2, b3];
-  const views = ['v1', 'v2', 'v3'];
-  btns.forEach((btn, i) => {
-    if (!btn) return;
-    if (_mobCalView === views[i]) {
-      btn.style.background = '#667eea'; btn.style.color = 'white';
-    } else {
-      btn.style.background = 'white'; btn.style.color = '#667eea';
-    }
-  });
-}
-
-function _old_applyCalView() {
-  if (!isMobile()) return;
-  const calWrap = document.querySelector('#pane-calendar .cal-wrap');
-  const calHdr  = document.querySelector('#pane-calendar .cal-hdr');
-  const legend  = document.querySelector('#pane-calendar .legend');
-  const v2div   = document.getElementById('mob-cal-v2');
-  const v3div   = document.getElementById('mob-cal-v3');
-
-  // Sakrij sve
-  if (calWrap) calWrap.style.display = 'none';
-  if (calHdr)  calHdr.style.display  = 'none';
-  if (legend)  legend.style.display  = 'none';
-  if (v2div)   v2div.style.display   = 'none';
-  if (v3div)   v3div.style.display   = 'none';
-
-  // Prikaži odabrani
-  if (_mobCalView === 'v2') {
-    if (v2div) v2div.style.display = 'block';
-    renderMobCalV2();
-  } else if (_mobCalView === 'v3') {
-    if (v3div) v3div.style.display = 'block';
-    renderMobCalV3();
-  } else {
-    // V1 — default
-    if (calWrap) calWrap.style.display = '';
-    if (calHdr)  calHdr.style.display  = '';
-    if (legend)  legend.style.display  = '';
-    renderCal();
-  }
-}
-
-// ── Render V2 ─────────────────────────────────────────────
-function _oldRenderMobCalV2() {
-  const v2div = document.getElementById('mob-cal-v2');
-  if (!v2div) return;
-
-  const yr  = calMonth.getFullYear();
-  const mo  = calMonth.getMonth();
-  const dim = new Date(yr, mo + 1, 0).getDate();
-  const firstDay = new Date(yr, mo, 1).getDay(); // 0=Sun
-  // Pomjeri: ponedjeljak kao prvi dan (P=0)
-  const offset = (firstDay + 6) % 7;
-
-  const todayStr = lDate(new Date());
-  const DAYS = ['P','U','S','Č','P','S','N'];
-  const MNAMES_SHORT = ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'];
-
-  // Izgradi mapu zauzetosti po datumu i bungalovu
-  const activeRes = reservations.filter(r => !r.cancelled);
-
-  // Za svaki dan u mjesecu: lista rezervacija
-  function getDayRes(ds) {
-    return activeRes.filter(r => ds >= r.checkIn && ds < r.checkOut);
-  }
-
-  // Dani u tjednu header
-  let html = '<div class="v2-dow-row">';
-  DAYS.forEach(d => { html += `<div class="v2-dow">${d}</div>`; });
-  html += '</div><div class="v2-day-grid">';
-
-  // Prazni dani na početku
-  for (let i = 0; i < offset; i++) {
-    html += '<div class="v2-day empty"><div class="v2-dn">&nbsp;</div></div>';
-  }
-
-  // Dani u mjesecu
-  for (let d = 1; d <= dim; d++) {
-    const ds = `${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dayRes = getDayRes(ds);
-    const isPast = ds < todayStr;
-    const isToday = ds === todayStr;
-
-    // Boje tačkica
-    let hasManual=false, hasBooking=false, hasPaid=false, hasClosed=false, hasConflict=false;
-    dayRes.forEach(r => {
-      if (r.closedManual) { hasClosed = true; return; }
-      if (r.icalLinkId)   { hasBooking = true; return; }
-      if (r.paid)         { hasPaid = true; return; }
-      hasManual = true;
-    });
-    // Provjeri konflikte za ovaj dan
-    if (_activeConflicts && _activeConflicts.some(cf =>
-      ds >= cf.a.checkIn && ds < cf.a.checkOut ||
-      ds >= cf.b.checkIn && ds < cf.b.checkOut)) {
-      hasConflict = true;
-    }
-
-    const busy = dayRes.length;
-    let cls = 'v2-day';
-    if (!dayRes.length && !isPast) cls += '';
-    else if (busy >= 6) cls += ' busy-full';
-    else if (busy > 0) cls += ' busy-partial';
-    if (isToday) cls += ' today';
-    if (isPast)  cls += ' past';
-    if (hasConflict) cls += ' has-conflict';
-
-    let dots = '';
-    if (hasConflict) dots += '<div class="v2-dot conflict"></div>';
-    else {
-      if (hasBooking) dots += '<div class="v2-dot booking"></div>';
-      if (hasManual)  dots += '<div class="v2-dot manual"></div>';
-      if (hasPaid)    dots += '<div class="v2-dot paid"></div>';
-      if (hasClosed)  dots += '<div class="v2-dot closed"></div>';
-    }
-
-    html += `<div class="${cls}" onclick="v2TapDay('${ds}')">
-      <div class="v2-dn">${d}</div>
-      <div class="v2-dots">${dots}</div>
-    </div>`;
-  }
-  html += '</div>';
-
-  // Legenda
-  html += `<div style="padding:4px 10px 8px;display:flex;gap:8px;flex-wrap:wrap;font-size:.72em;color:#666">
-    <span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:#667eea;display:inline-block"></span>Ručna</span>
-    <span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:#003580;display:inline-block"></span>Booking</span>
-    <span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:#28a745;display:inline-block"></span>Plaćeno</span>
-    <span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:#555;display:inline-block"></span>Zatvoreno</span>
-    <span style="display:flex;align-items:center;gap:3px"><span style="width:8px;height:8px;border-radius:50%;background:#dc3545;display:inline-block"></span>Konflikt</span>
-  </div>`;
-
-  v2div.innerHTML = html;
-}
-
-// ── Tap na dan → otvori sheet ─────────────────────────────
-window.v2TapDay = (ds) => {
-  _v2SelectedDate = ds;
-  const overlay = document.getElementById('v2-day-overlay');
-  const dateEl  = document.getElementById('v2-sheet-date');
-  const bodyEl  = document.getElementById('v2-sheet-body');
-  if (!overlay || !dateEl || !bodyEl) return;
-
-  // Format datuma za header
-  const [y, m, d] = ds.split('-');
-  const MN = ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'];
-  const DN = ['Ned','Pon','Uto','Sri','Čet','Pet','Sub'];
-  const dt = new Date(parseInt(y), parseInt(m)-1, parseInt(d));
-  dateEl.textContent = `${DN[dt.getDay()]}, ${d}-${MN[parseInt(m)-1]}-${y.slice(2)}`;
-
-  // Sve aktivne rezervacije za taj dan
-  const dayRes = reservations.filter(r => !r.cancelled && ds >= r.checkIn && ds < r.checkOut);
-  const occupiedBungs = new Set();
-  dayRes.forEach(r => r.bungalovi?.forEach(b => occupiedBungs.add(String(b.bungalov))));
-
-  let html = '';
-  // Svih 13 bungalova
-  for (let bn = 1; bn <= 13; bn++) {
-    const bStr = String(bn);
-    const res = dayRes.find(r => r.bungalovi?.some(b => String(b.bungalov) === bStr));
-    if (res) {
-      let badgeCls = 'v2-badge-manual';
-      let badgeTxt = 'Rezervisano';
-      if (res.closedManual) { badgeCls = 'v2-badge-closed'; badgeTxt = 'Zatvoreno'; }
-      else if (res.icalLinkId) { badgeCls = 'v2-badge-booking'; badgeTxt = 'Booking'; }
-      else if (res.paid) { badgeCls = 'v2-badge-paid'; badgeTxt = 'Plaćeno'; }
-      // Konflikt?
-      const inConflict = _activeConflicts?.some(cf =>
-        (cf.a.id === res.id || cf.b.id === res.id));
-      if (inConflict) { badgeCls = 'v2-badge-conflict'; badgeTxt = '⚠️ Konflikt'; }
-
-      const nights = Math.ceil((new Date(res.checkOut) - new Date(res.checkIn)) / 86400000);
-      html += `<div class="v2-bung-row" onclick="showDet('${res.id}');v2CloseSheet()">
-        <span class="v2-bung-num">B${bn}</span>
-        <div class="v2-bung-info">
-          <div class="v2-bung-name">${escHtml(res.name || '—')}</div>
-          <div class="v2-bung-dates">${fmtD(res.checkIn)} → ${fmtD(res.checkOut)} · ${nights}n</div>
-        </div>
-        <span class="v2-bung-badge ${badgeCls}">${badgeTxt}</span>
-      </div>`;
-    } else {
-      html += `<div class="v2-bung-row" onclick="v2BookBung('${bn}','${ds}')">
-        <span class="v2-bung-num">B${bn}</span>
-        <div class="v2-bung-info"><div class="v2-bung-name" style="color:#28a745">Slobodan</div><div class="v2-bung-dates">Tap za novu rezervaciju</div></div>
-        <span class="v2-bung-badge v2-badge-free">Slobodan</span>
-      </div>`;
-    }
-  }
-
-  bodyEl.innerHTML = html;
-  overlay.classList.add('open');
-};
 
 window.v2CloseSheet = (e) => {
   if (!e || e.target === document.getElementById('v2-day-overlay')) {
@@ -11489,173 +11570,6 @@ let _v3SelBung = null;     // odabrani bungalov pri swipe
 let _v3SelStart = null;    // start datum selekcije
 let _v3SelEnd = null;      // end datum selekcije
 let _v3Touching = false;   // touch u toku
-
-// Renderuj V3 kalendar
-function _oldRenderMobCalV3() {
-  const v3div = document.getElementById('mob-cal-v3');
-  if (!v3div) return;
-
-  const now = new Date();
-  now.setHours(0,0,0,0);
-  const todayStr = lDate(now);
-
-  // Odredi opseg dana
-  const yr  = calMonth.getFullYear();
-  const mo  = calMonth.getMonth();
-  const dim = new Date(yr, mo + 1, 0).getDate();
-  const numDays = _v3Days === 0 ? dim : Math.min(_v3Days, dim);
-
-  // Početni datum: ako je calMonth trenutni — počni od danas, inače od 1.
-  let startDate;
-  if (yr === now.getFullYear() && mo === now.getMonth() && _v3Days !== 0) {
-    startDate = new Date(now);
-  } else {
-    startDate = new Date(yr, mo, 1);
-  }
-
-  const MNAMES_S = ['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Avg','Sep','Okt','Nov','Dec'];
-  const DNAMES_S = ['N','P','U','S','Č','P','S'];
-
-  // Generiraj listu datuma
-  const dates = [];
-  for (let i = 0; i < numDays; i++) {
-    const d = new Date(startDate);
-    d.setDate(startDate.getDate() + i);
-    if (d.getMonth() !== mo) break;
-    dates.push(lDate(d));
-  }
-
-  const colCount = dates.length;
-  const cellW = _v3Days === 0 ? 16 : (_v3Days <= 7 ? 34 : _v3Days <= 14 ? 24 : 18);
-  const BUNGS = [1,2,3,4,5,6,7,8,9,10,11,12,13];
-  const activeRes = reservations.filter(r => !r.cancelled);
-
-  // Helper: tip rezervacije za bungalov na datum
-  function getCell(bn, ds) {
-    const r = activeRes.find(r2 =>
-      r2.bungalovi?.some(b => String(b.bungalov) === String(bn)) &&
-      ds >= r2.checkIn && ds < r2.checkOut
-    );
-    if (!r) return null;
-    if (r.closedManual) return { type: 'cl', res: r };
-    if (r.paid)        return { type: 'pd', res: r };
-    if (r.icalLinkId)  return { type: 'bk', res: r };
-    return { type: 'mn', res: r };
-  }
-
-  // Helper: CSS klasa sa start/end zaobljenjem
-  function cellCls(bn, ds, type) {
-    const prev = dates[dates.indexOf(ds) - 1];
-    const next = dates[dates.indexOf(ds) + 1];
-    const prevSame = prev ? getCell(bn, prev)?.res?.id === getCell(bn, ds)?.res?.id : false;
-    const nextSame = next ? getCell(bn, next)?.res?.id === getCell(bn, ds)?.res?.id : false;
-    let cls = `v3-c v${type}`;
-    if (!prevSame && !nextSame) cls += ' vse';
-    else if (!prevSame) cls += ' vs';
-    else if (!nextSame) cls += ' ve';
-    if (ds < todayStr) cls += ' vps';
-    if (ds === todayStr) cls += ' vtd';
-    if (_v3SelBung === bn && _v3SelStart && _v3SelEnd) {
-      const lo = _v3SelStart <= _v3SelEnd ? _v3SelStart : _v3SelEnd;
-      const hi = _v3SelStart <= _v3SelEnd ? _v3SelEnd : _v3SelStart;
-      if (ds >= lo && ds <= hi) cls += ' vsel';
-    }
-    return cls;
-  }
-
-  // Gradi HTML
-  const gridCols = `28px repeat(${colCount}, ${cellW}px)`;
-
-  let html = `
-    <div class="v3-topbar">
-      <button class="v3-nav" onclick="changeMonth(-1)">←</button>
-      <span class="v3-monthlbl">${MNAMES_S[mo]} ${yr}<br><small style="font-weight:600;color:#888">${dates.length} dana · tap/prevuci</small></span>
-      <button class="v3-nav" onclick="changeMonth(1)">→</button>
-    </div>
-    <div class="v3-zoom">
-      <div class="v3-zb${_v3Days===7?' on':''}" onclick="v3SetZoom(7)">7d</div>
-      <div class="v3-zb${_v3Days===14?' on':''}" onclick="v3SetZoom(14)">14d</div>
-      <div class="v3-zb${_v3Days===30?' on':''}" onclick="v3SetZoom(30)">30d</div>
-      <div class="v3-zb${_v3Days===0?' on':''}" onclick="v3SetZoom(0)">Cijeli</div>
-    </div>
-    <div class="v3-scroll" id="v3-scroll-area">
-      <div class="v3-grid" id="v3-inner-grid"
-        style="grid-template-columns:${gridCols}">
-
-        <div class="v3-lbl" style="font-size:.6em;color:#aaa;height:18px"></div>
-        ${dates.map(ds => {
-          const dt = new Date(ds+'T00:00:00');
-          const isToday = ds === todayStr;
-          return `<div class="v3-dh${isToday?' vt':''}">
-            <div style="font-size:.6em">${DNAMES_S[dt.getDay()]}</div>
-            <div class="vdn">${dt.getDate()}</div>
-          </div>`;
-        }).join('')}
-  `;
-
-  // Redovi bungalova
-  const groups = [[1,2,3,4,5],[6,7,8,9],[10,11,12,13]];
-  groups.forEach((grp, gi) => {
-    grp.forEach(bn => {
-      html += `<div class="v3-lbl" style="background:white">B${bn}</div>`;
-      dates.forEach(ds => {
-        const cell = getCell(bn, ds);
-        if (cell) {
-          const cls = cellCls(bn, ds, cell.type);
-          html += `<div class="${cls}"
-            onclick="v3TapCell('${bn}','${ds}','${cell.res.id}')"
-            ontouchstart="v3TouchStart('${bn}','${ds}',event)"
-            ontouchmove="v3TouchMove(event)"
-            ontouchend="v3TouchEnd('${bn}','${ds}',event)"></div>`;
-        } else {
-          let cls = 'v3-c vfr';
-          if (ds < todayStr) cls += ' vps';
-          if (ds === todayStr) cls += ' vtd';
-          if (_v3SelBung === bn && _v3SelStart && _v3SelEnd) {
-            const lo = _v3SelStart <= _v3SelEnd ? _v3SelStart : _v3SelEnd;
-            const hi = _v3SelStart <= _v3SelEnd ? _v3SelEnd : _v3SelStart;
-            if (ds >= lo && ds <= hi) cls += ' vsel';
-          }
-          html += `<div class="${cls}"
-            onclick="v3TapFree('${bn}','${ds}')"
-            ontouchstart="v3TouchStart('${bn}','${ds}',event)"
-            ontouchmove="v3TouchMove(event)"
-            ontouchend="v3TouchEnd('${bn}','${ds}',event)"></div>`;
-        }
-      });
-    });
-    if (gi < groups.length - 1) {
-      html += `<div class="v3-sep"></div>`;
-    }
-  });
-
-  html += `
-      </div>
-    </div>
-    <div class="v3-legend">
-      <div class="v3-li"><div class="v3-ls" style="background:white;border:0.5px solid #ccc"></div>Slobodan</div>
-      <div class="v3-li"><div class="v3-ls" style="background:#667eea"></div>Ručna</div>
-      <div class="v3-li"><div class="v3-ls" style="background:#003580"></div>Booking</div>
-      <div class="v3-li"><div class="v3-ls" style="background:#28a745"></div>Plaćeno</div>
-      <div class="v3-li"><div class="v3-ls" style="background:#888"></div>Zatvoreno</div>
-    </div>
-    <div class="v3-footer" id="v3-footer">
-      <div class="v3-foot-txt empty" id="v3-foot-txt">Tap slobodnu ćeliju za rezervaciju</div>
-      <button class="v3-foot-btn" id="v3-foot-btn" disabled onclick="v3Book()">Rezerviši</button>
-    </div>
-    <div class="v3-tip">Prevuci po slobodnim ćelijama da odabereš period</div>
-  `;
-
-  v3div.innerHTML = html;
-  v3UpdateFooter();
-}
-
-// Zoom
-window.v3SetZoom = (days) => {
-  _v3Days = days;
-  _v3SelBung = null; _v3SelStart = null; _v3SelEnd = null;
-  renderMobCalV3();
-};
 
 // Tap na slobodnu ćeliju
 window.v3TapFree = (bn, ds) => {
@@ -12340,6 +12254,7 @@ function _resetSessionTimer() {
   _sessionTimer = setTimeout(() => {
     if (curUser) {
       alert('⏱️ Sesija je istekla zbog neaktivnosti.\nBit ćete odjavljeni.');
+      window._kmkSessionExpired = true; // v2.9.0: Android widget ostaje aktivan pri isteku sesije
       logout();
     }
   }, SESSION_TIMEOUT_MS);
@@ -12437,7 +12352,7 @@ function renderOccupancyBar() {
   if (!el) return;
   const now = new Date(); now.setHours(0,0,0,0);
   const todayStr = lDate(now);
-  // v2.8.0: provjeravaju se samo rezervacije koje dodiruju prozor (ovaj mjesec + narednih 7 dana) — isti rezultat
+  // v2.8.3: provjeravaju se samo rezervacije koje dodiruju prozor (ovaj mjesec + narednih 7 dana) — isti rezultat
   const _w7 = new Date(now); _w7.setDate(_w7.getDate() + 7);
   const _mF = lDate(new Date(now.getFullYear(), now.getMonth(), 1)), _mE = lDate(new Date(now.getFullYear(), now.getMonth() + 1, 1));
   const _wS = _mF < todayStr ? _mF : todayStr, _w7s = lDate(_w7), _wE = _w7s > _mE ? _w7s : _mE;
@@ -12655,12 +12570,6 @@ function parseBungaloviImport(s) {
   return found.sort((a,b)=>Number(a)-Number(b));
 }
 
-// v2.4.22: Import sigurnost — otkriva preklapanja i u samom fajlu, ne samo prema bazi.
-function importRowOverlapsReservation(row, r) {
-  if (!row || !r || r.cancelled) return false;
-  return (r.bungalovi || []).some(bv => String(bv.bungalov) === String(row.bungalov)) &&
-         row.checkIn < r.checkOut && row.checkOut > r.checkIn;
-}
 function importRowsOverlap(a, b) {
   if (!a || !b) return false;
   if (String(a.bungalov) !== String(b.bungalov)) return false;
@@ -13280,7 +13189,7 @@ window.switchSetTab = (tab, btn) => {
 
 
 // ══════════════════════════════════════════════════════════════════
-// v2.8.0 — PALETE BOJA (Izgled i boje) + brzi kružni izbor boje
+// v2.8.3 — PALETE BOJA (Izgled i boje) + brzi kružni izbor boje
 // Mijenja se samo "okvir" aplikacije (zaglavlje, tabovi, dugmad, fokus, oznaka "danas").
 // Boje statusa (plaćeno, nije plaćeno, virman, Booking, konflikt) se NE mijenjaju — značenje ostaje isto.
 // Čuva se na ovom uređaju (localStorage). Podrazumijevano = Šuma = potpuno iste boje kao ranije.
@@ -13340,6 +13249,13 @@ window.kmkApplyTheme = function(st) {
   const btn = document.getElementById('kmk-theme-btn');
   if (btn && btn.style) btn.style.background = 'conic-gradient(' + t.a + ' 0 50%, ' + t.a4 + ' 0 75%, ' + t.a3 + ' 0)';
   return t;
+};
+// v2.8.3: filter kalendara — samo prikaz (prigušuje ostale trake), podaci se ne mijenjaju
+window.kmkCalFilter = function(mode, btn) {
+  const w = document.getElementById('cal-wrap-outer'); if (!w || !w.classList) return;
+  ['f-unpaid', 'f-booking', 'f-free'].forEach(c => w.classList.remove(c));
+  if (mode && mode !== 'all') w.classList.add('f-' + mode);
+  document.querySelectorAll('.kmk-cal-filters button').forEach(b => b.classList.toggle('on', b === btn || (!btn && b.dataset && b.dataset.f === mode)));
 };
 window.kmkSetTheme = function(patch) {
   const st = Object.assign(kmkThemeLoad(), patch || {});
@@ -14838,7 +14754,7 @@ function kmkIsVirmanPaid(r) {
   return !!(r && !r.cancelled && r.paid && kmkHasVirmanFlag(r));
 }
 function kmkIsOrdinaryUnpaid(r) {
-  return !!(r && !r.cancelled && !r.closedManual && !r.paid && !kmkHasVirmanFlag(r));
+  return !!(r && !r.cancelled && !kmkIsCalendarBlock(r) && !r.paid && !kmkHasVirmanFlag(r));
 }
 function kmkVirmanPendingList() {
   return (reservations || []).filter(kmkIsVirmanPending).sort((a,b)=>String(a.checkIn||'').localeCompare(String(b.checkIn||'')));
@@ -15010,7 +14926,7 @@ window.kmkOpenOperatorPicker = function(resId, currentPaid) {
     window._kmkQuickUpdate(resId, {paid: true}, null, operators[0]?.username || curUser);
     return;
   }
-  // v2.8.0: novi izgled kružnog menija "Ko je naplatio?" + izbor načina plaćanja.
+  // v2.8.3: novi izgled kružnog menija "Ko je naplatio?" + izbor načina plaćanja.
   // Upis je ISTI kao ranije (_kmkQuickUpdate); Virman koristi iste podatke kao dugme "Virman plaćen".
   const old = document.getElementById('kmk-radial-overlay');
   if (old) old.remove();
@@ -15027,7 +14943,7 @@ window.kmkOpenOperatorPicker = function(resId, currentPaid) {
   overlay.id = 'kmk-radial-overlay';
   overlay.className = 'kmk-pay-overlay';
   const wrap = document.createElement('div');
-  wrap.id = 'kmk-radial-wrap';
+  wrap.id = 'kmk-pay-wrap'; // v2.8.3: novi ID — stari stilovi #kmk-radial-* više ne prepisuju izgled
   wrap.className = 'kmk-pay-wrap';
   wrap.setAttribute('role', 'dialog');
   wrap.setAttribute('aria-label', 'Ko je naplatio?');
@@ -15053,13 +14969,17 @@ window.kmkOpenOperatorPicker = function(resId, currentPaid) {
     wrap.appendChild(btn);
   });
   const center = document.createElement('div');
-  center.id = 'kmk-radial-center';
+  center.id = 'kmk-pay-center';
   center.className = 'kmk-pay-center';
   const bungs = (r.bungalovi || []).map(b => 'B' + b.bungalov).join('+');
   const price = parseFloat(r.price) || 0;
-  center.innerHTML = `<span class="kmk-pay-sub">${escHtml(bungs)}${bungs && r.name ? ' · ' : ''}${escHtml((r.name || '').slice(0, 22))}</span>
-    <strong class="kmk-pay-amt">${price ? price.toFixed(0) + ' €' : '—'}</strong><span class="kmk-pay-q">Ko je naplatio?</span>`;
+  const _amt = price ? (String(Math.round(price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €') : '—';
+  const _fs = _amt.length <= 5 ? 34 : _amt.length <= 7 ? 28 : 23;
+  center.innerHTML = `${bungs ? `<span class="kmk-pay-chip">${escHtml(bungs)}</span>` : ''}${r.name ? `<span class="kmk-pay-name">${escHtml(String(r.name).slice(0, 26))}</span>` : ''}
+    <strong class="kmk-pay-amt" style="font-size:${_fs}px">${_amt}</strong><span class="kmk-pay-q">Ko je naplatio?</span>`;
   wrap.appendChild(center);
+  const ttl = document.createElement('div'); ttl.className = 'kmk-pay-title'; ttl.textContent = 'Izaberi ko je naplatio i način plaćanja';
+  overlay.appendChild(ttl);
   overlay.appendChild(wrap);
   const bar = document.createElement('div');
   bar.className = 'kmk-pay-bar';
@@ -15077,11 +14997,6 @@ window.kmkOpenOperatorPicker = function(resId, currentPaid) {
   requestAnimationFrame(() => { overlay.style.transition = 'opacity .15s'; overlay.style.opacity = '1'; });
 };
 
-window.kmkPickOperator = function(resId, operatorUsername, btn) {
-  const overlay = document.getElementById('kmk-radial-overlay');
-  if (overlay) overlay.remove();
-  window._kmkQuickUpdate(resId, {paid: true}, btn, operatorUsername);
-};
 
 // Brzo skidanje "🚧 Promjena na Booking-u" oznake — admin potvrdi da je provjerio
 window._kmkClearMismatch = function(id, btn) {
@@ -15265,6 +15180,154 @@ window.KMK_APP_BRIDGE = {
   console.warn('KMK desktop bridge init skipped:', e);
 }
 
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  v2.9.0 — ANDROID APLIKACIJA (KMK Bungali APK) + WIDGET NA POČETNOM EKRANU ║
+// ║  Radi SAMO unutar Android aplikacije (window.KMKAndroid postoji).          ║
+// ║  U običnom browseru ovaj blok ne radi ništa i ništa ne mijenja.            ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+// Widget feed: kompaktan spisak boravaka (prošli mjesec → 2 mjeseca unaprijed) — widget sam
+// računa današnje dolaske/odlaske i zauzetost po danu, pa ostaje tačan i kad se aplikacija ne otvara.
+function kmkWidgetFeed(now) {
+  now = now || new Date();
+  const admin = curRole === 'admin';
+  const from = lDate(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+  const to   = lDate(new Date(now.getFullYear(), now.getMonth() + 3, 0));
+  const closedLinks = (window.icalLinks || []).filter(l => l && l.linkType === 'closed').map(l => l.id);
+  const closedSet = new Set(closedLinks);
+  const bungs = Object.keys(B_CFG).map(Number).sort((a, b) => a - b)
+    .filter(bn => kmkBungVisibleOnCalendar(bn))
+    .map(bn => ({ n: bn, max: B_CFG[bn].m, off: kmkBungIsDisabled(bn) ? 1 : 0 }));
+  const visible = new Set(bungs.map(b => b.n));
+  const stays = [];
+  for (const r of kmkActiveReservationsUnique(reservations)) {
+    if (!r.checkIn || !r.checkOut || r.checkOut <= r.checkIn) continue;
+    if (r.checkOut < from || r.checkIn > to) continue;
+    const bl = kmkCleanReservationBungalows(r.bungalovi || []).filter(b => visible.has(Number(b.bungalov)));
+    if (!bl.length) continue;
+    let ad = 0, ch = 0, bb = 0;
+    for (const b of bl) { ad += +b.adults || 0; ch += +b.children || 0; bb += +b.babies || 0; }
+    const blk = !!(r.closedManual || (r.icalLinkId && closedSet.has(r.icalLinkId)));
+    const s = { id: String(r.id || ''), n: blk ? (r.closedManual && r.name && r.name !== 'Zatvoreno' ? String(r.name) : 'Zatvoreno') : String(r.name || '—'),
+      ci: r.checkIn, co: r.checkOut, b: bl.map(b => Number(b.bungalov)).sort((x, y) => x - y), ad, ch, bb,
+      blk: blk ? 1 : 0, src: String(r.channel || (r.icalLinkId ? 'Booking.com' : '')).slice(0, 24), arr: r.arrived ? 1 : 0 };
+    if (admin && !blk) s.pay = r.paid ? 'paid' : (kmkIsVirmanPending(r) ? 'virman' : 'unpaid');
+    stays.push(s);
+  }
+  stays.sort((a, b) => a.ci < b.ci ? -1 : a.ci > b.ci ? 1 : a.b[0] - b.b[0]);
+  let theme = null;
+  try {
+    const cs = getComputedStyle(document.documentElement);
+    const v = k => (cs.getPropertyValue(k) || '').trim();
+    if (v('--kmk-a')) theme = { a: v('--kmk-a'), a2: v('--kmk-a2'), a3: v('--kmk-a3'), a4: v('--kmk-a4') };
+  } catch (_) {}
+  return { v: 1, ts: new Date().toISOString(), user: curUser || '', role: curRole || '', admin: admin ? 1 : 0,
+    from, to, bungs, closedLinks, theme, fb: { projectId: FB.projectId, apiKey: FB.apiKey }, stays };
+}
+window.kmkWidgetFeed = kmkWidgetFeed;
+
+(function kmkAndroidInit() {
+  const A = window.KMKAndroid;
+  if (!A) return; // obični browser — ništa se ne mijenja
+  try { document.documentElement.classList.add('kmk-android'); } catch (_) {}
+
+  // 1) PREUZIMANJE FAJLOVA (backup JSON, Excel izvoz): WebView ne zna da preuzme blob: link,
+  //    pa se sadržaj šalje aplikaciji koja ga snima u "Preuzimanja" (Downloads).
+  const blobs = new Map();
+  const _cou = URL.createObjectURL.bind(URL), _rou = URL.revokeObjectURL.bind(URL);
+  URL.createObjectURL = function (obj) { const u = _cou(obj); try { if (obj instanceof Blob) blobs.set(u, obj); } catch (_) {} return u; };
+  URL.revokeObjectURL = function (u) { setTimeout(() => { blobs.delete(u); try { _rou(u); } catch (_) {} }, 60000); };
+  function saveBlob(blob, name) {
+    const fr = new FileReader();
+    fr.onload = () => { try { A.saveFile(String(name || 'kmk-fajl'), blob.type || 'application/octet-stream', String(fr.result).split(',')[1] || ''); } catch (e) { alert('❌ Snimanje fajla nije uspjelo: ' + e.message); } };
+    fr.onerror = () => alert('❌ Fajl nije pročitan.');
+    fr.readAsDataURL(blob);
+  }
+  function handleDownload(a) {
+    const href = a.href || '', name = a.getAttribute('download') || 'kmk-fajl';
+    const b = blobs.get(href);
+    if (b) { saveBlob(b, name); return; }
+    fetch(href).then(r => r.blob()).then(bl => saveBlob(bl, name)).catch(e => alert('❌ Preuzimanje nije uspjelo: ' + e.message));
+  }
+  const isFileLink = a => a && a.hasAttribute && a.hasAttribute('download') && /^(blob|data):/.test(a.href || '');
+  const _click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () { if (isFileLink(this)) { handleDownload(this); return; } return _click.apply(this, arguments); };
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (isFileLink(a)) { e.preventDefault(); handleDownload(a); }
+  }, true);
+
+  // 2) ŠTAMPA: window.open('') + document.write(...) + print() → Android štampa / "Sačuvaj kao PDF"
+  const _open = window.open;
+  window.open = function (url) {
+    if (!url || url === 'about:blank') {
+      let html = '';
+      const w = { closed: false, document: { open() { html = ''; }, write(s) { html += s; }, writeln(s) { html += s + '\n'; }, close() {} },
+        focus() {}, close() { w.closed = true; }, print() { try { A.printHtml(html); } catch (e) { alert('❌ Štampa nije dostupna: ' + e.message); } } };
+      return w;
+    }
+    return _open.apply(window, arguments);
+  };
+
+  // 3) WIDGET: šalji podatke kad se promijene rezervacije / korisnik / iCal linkovi / tema
+  let lastSig = '', lastRef = null, lastLinks = null, lastUser = null, lastTheme = '';
+  function push(force) {
+    if (!curUser) return;
+    try {
+      const th = getComputedStyle(document.documentElement).getPropertyValue('--kmk-a');
+      if (!force && reservations === lastRef && window.icalLinks === lastLinks && curUser === lastUser && th === lastTheme) return;
+      lastRef = reservations; lastLinks = window.icalLinks; lastUser = curUser; lastTheme = th;
+      const feed = kmkWidgetFeed();
+      const sig = JSON.stringify({ ...feed, ts: '' });
+      if (!force && sig === lastSig) return;
+      lastSig = sig;
+      A.pushWidgetData(JSON.stringify(feed));
+    } catch (e) { console.warn('[Android widget]', e); }
+  }
+  window.kmkAndroidPush = push;
+  setInterval(() => push(false), 4000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) push(true); });
+
+  // Odjava dugmetom → widget prestaje da prikazuje podatke. Istek sesije (2h neaktivnosti) NE gasi widget.
+  const _logout = window.logout;
+  if (typeof _logout === 'function') {
+    window.logout = function () {
+      const expired = !!window._kmkSessionExpired; window._kmkSessionExpired = false;
+      if (!expired) { try { A.widgetLogout(); } catch (_) {} }
+      lastSig = ''; lastRef = null;
+      return _logout.apply(this, arguments);
+    };
+  }
+
+  // 4) Otvaranje iz widgeta: Dnevni pregled ili Kalendar (čeka da se korisnik prijavi)
+  window.kmkAndroidOpen = function (view) {
+    let tries = 0;
+    (function go() {
+      if (!curUser) { if (++tries < 60) setTimeout(go, 250); return; }
+      const tab = view === 'calendar' ? 'calendar' : 'daily';
+      try { if (typeof isMobile === 'function' && isMobile() && typeof window.mobGoTab === 'function') window.mobGoTab(tab); else if (typeof window.goTab === 'function') window.goTab(tab, document.querySelector('.tab[data-tab="' + tab + '"]')); } catch (e) { console.warn(e); }
+    })();
+  };
+
+  // 5) Android "Nazad": zatvori otvoreni prozor/meni; inače vrati na prethodni tab; na Dnevnom pregledu → izlaz
+  window.kmkAndroidBack = function () {
+    const byId = id => document.getElementById(id);
+    if (byId('kmk-radial-overlay')) { byId('kmk-radial-overlay').remove(); return true; }
+    if (byId('kmk-theme-overlay')) { try { window.kmkCloseThemePicker(); } catch (_) { byId('kmk-theme-overlay').remove(); } return true; }
+    const closers = [['m-details', 'closeDetModal'], ['m-delete', 'closeDelModal'], ['m-restore', 'closeRestModal'], ['m-guest-profile', 'closeGuestProfile'],
+      ['mob-quick-overlay', 'mobCloseQuickForm'], ['mob-more-overlay', 'mobCloseMore'], ['v2-day-overlay', 'v2CloseSheet']];
+    for (const [id, fn] of closers) {
+      const el = byId(id);
+      if (el && el.classList.contains('open')) { try { window[fn](); } catch (_) {} if (el.classList.contains('open')) el.classList.remove('open'); return true; }
+    }
+    const openModal = document.querySelector('.modal.open');
+    if (openModal) { openModal.classList.remove('open'); return true; }
+    if (curUser && typeof isMobile === 'function' && isMobile() && typeof _mobCurrentTab !== 'undefined' && _mobCurrentTab !== 'daily') { window.mobGoBack(); return true; }
+    return false;
+  };
+
+  try { A.webReady(String(document.title || '')); } catch (_) {}
+})();
+
 </script>
 
 <!-- GLOBALNI BULK TOOLBAR — prikazuje se na listi i kalendaru -->
@@ -15323,4 +15386,4 @@ window.KMK_APP_BRIDGE = {
 </body>
 </html>
 
-<!-- v2.8.0: Virman je strogo isključen iz Zaostalih dugova i podržani su stari/djelimični virman zapisi; dodano Virman dugme direktno u Zaostale. -->
+<!-- v2.8.3: Virman je strogo isključen iz Zaostalih dugova i podržani su stari/djelimični virman zapisi; dodano Virman dugme direktno u Zaostale. -->
